@@ -1,0 +1,644 @@
+{
+	"vtex-io-mcp": {
+		"version": "0.2.1",
+		"descripcionLarga": "Servidor MCP para desarrollar en VTEX IO: Store Framework, React, Node, GraphQL y Admin, con scaffolding de apps y documentación embebida.",
+		"cambios": [
+			{
+				"version": "0.2.0",
+				"fecha": "2026-10-29T23:57:31Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.1.8",
+				"fecha": "2026-09-26T21:58:33Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.1.7",
+				"fecha": "2026-09-16T23:32:12Z",
+				"texto": "Corregido"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "claude mcp add vtex-io -- npx -y @commenteme/vtex-io-mcp",
+				"bloque": {
+					"titulo": "Para todo el equipo · .mcp.json",
+					"codigo": "claude mcp add vtex-io --scope project -- npx -y @commenteme/vtex-io-mcp"
+				}
+			},
+			{
+				"cliente": "Claude Desktop",
+				"bloque": {
+					"titulo": "claude_desktop_config.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"vtex-io\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/vtex-io-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Cursor",
+				"bloque": {
+					"titulo": "~/.cursor/mcp.json o .cursor/mcp.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"vtex-io\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/vtex-io-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "VS Code",
+				"bloque": {
+					"titulo": ".vscode/mcp.json",
+					"codigo": "{\n  \"servers\": {\n    \"vtex-io\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/vtex-io-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Codex",
+				"comando": "codex mcp add vtex-io -- npx -y @commenteme/vtex-io-mcp"
+			}
+		],
+		"herramientas": [
+			{
+				"grupo": "Apps y backend",
+				"herramientas": [
+					{
+						"nombre": "scaffold-vtex-app",
+						"descripcion": "Genera manifest.json y las carpetas de los builders elegidos."
+					},
+					{
+						"nombre": "scaffold-node-service",
+						"descripcion": "Genera node/index.ts, service.json, clients y middlewares."
+					},
+					{
+						"nombre": "scaffold-graphql",
+						"descripcion": "Genera schema.graphql y los resolvers en TypeScript, con argumentos, tipo de retorno y descripción."
+					}
+				]
+			},
+			{
+				"grupo": "Store Framework",
+				"herramientas": [
+					{
+						"nombre": "lookup-block-props",
+						"descripcion": "Devuelve descripción, props y ejemplos de un block."
+					},
+					{
+						"nombre": "add-block",
+						"descripcion": "Genera un fragmento JSONC para blocks.jsonc y valida las props contra el esquema del block."
+					}
+				]
+			},
+			{
+				"grupo": "Documentación",
+				"herramientas": [
+					{
+						"nombre": "search-concepts",
+						"descripcion": "Busca por palabras clave en los 391 documentos y devuelve resultados ordenados con extractos."
+					},
+					{
+						"nombre": "explain-concept",
+						"descripcion": "Devuelve el documento completo de un concepto por su ID."
+					},
+					{
+						"nombre": "search-courses",
+						"descripcion": "Busca en los cursos oficiales de VTEX IO y devuelve extractos con contexto."
+					},
+					{
+						"nombre": "lookup-vtex-api",
+						"descripcion": "Referencia REST de una API de VTEX."
+					}
+				]
+			}
+		],
+		"ejemplos": [
+			"Crea una app VTEX IO llamada product-reviews con los builders react, node, graphql y store",
+			"Que props acepta el flex-layout.row? Dame un ejemplo con dos columnas",
+			"Genera un servicio Node con una ruta pública GET /v/order/:orderId y un handler para order.created",
+			"Arma el esquema GraphQL con una query productReviews(productId: ID!) y una mutation addReview",
+			"Busca en la documentación como funcionan las CSS Handles",
+			"Que endpoints tiene la API de Master Data?"
+		],
+		"etiquetas": [
+			"Node 18 o mayor",
+			"Official MCP Registry"
+		],
+		"actualizado": "2026-11-30T20:30:57.424Z"
+	},
+	"adobe-commerce-mcp": {
+		"version": "0.2.0",
+		"descripcionLarga": "Servidor MCP para módulos de Adobe Commerce en PHP: documentación oficial offline, archivos de configuración, CLI, Web API y scaffolding. Sin red y sin credenciales.",
+		"cambios": [
+			{
+				"version": "0.2.0",
+				"fecha": "2026-10-29T23:57:35Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.1.0",
+				"fecha": "2026-10-25T21:06:51Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "claude mcp add adobe-commerce -- npx -y @commenteme/adobe-commerce-mcp",
+				"bloque": {
+					"titulo": "Para todo el equipo · .mcp.json",
+					"codigo": "claude mcp add adobe-commerce --scope project -- npx -y @commenteme/adobe-commerce-mcp"
+				}
+			},
+			{
+				"cliente": "Claude Desktop",
+				"bloque": {
+					"titulo": "claude_desktop_config.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"adobe-commerce\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/adobe-commerce-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Cursor",
+				"bloque": {
+					"titulo": "~/.cursor/mcp.json o .cursor/mcp.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"adobe-commerce\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/adobe-commerce-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "VS Code",
+				"bloque": {
+					"titulo": ".vscode/mcp.json",
+					"codigo": "{\n  \"servers\": {\n    \"adobe-commerce\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/adobe-commerce-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Codex",
+				"comando": "codex mcp add adobe-commerce -- npx -y @commenteme/adobe-commerce-mcp"
+			}
+		],
+		"herramientas": [
+			{
+				"grupo": "Documentación y referencia",
+				"herramientas": [
+					{
+						"nombre": "search-docs",
+						"descripcion": "Busca en la documentación; area es php, frontend, webapi u operations."
+					},
+					{
+						"nombre": "read-doc",
+						"descripcion": "Devuelve una página completa o una sección, por id, ruta de origen o URL pública."
+					},
+					{
+						"nombre": "explain-config-file",
+						"descripcion": "Explica un archivo de configuración."
+					},
+					{
+						"nombre": "lookup-cli-command",
+						"descripcion": "Descripción, uso, argumentos y opciones de un comando de bin/magento; acepta atajos (s:up) y palabras clave."
+					},
+					{
+						"nombre": "lookup-webapi",
+						"descripcion": "Endpoints REST (parámetros, cuerpo, que token los llama) y queries y mutations de GraphQL (argumentos, retorno, ejemplo, guía)."
+					}
+				]
+			},
+			{
+				"grupo": "Scaffolding",
+				"herramientas": [
+					{
+						"nombre": "scaffold-module",
+						"descripcion": "registration.php, etc/module.xml y composer.json."
+					},
+					{
+						"nombre": "add-plugin",
+						"descripcion": "La clase del plugin (before, after o around) y su di.xml."
+					},
+					{
+						"nombre": "add-observer",
+						"descripcion": "La clase del observer y su events.xml."
+					},
+					{
+						"nombre": "add-controller",
+						"descripcion": "routes.xml y el controller (página GET o JSON por POST); para páginas, el layout y el template; en adminhtml, ADMINRESOURCE y acl.xml."
+					},
+					{
+						"nombre": "add-db-schema",
+						"descripcion": "La tabla en etc/dbschema.xml, con los pasos del whitelist y de setup:upgrade."
+					}
+				]
+			}
+		],
+		"ejemplos": [
+			"Crea el módulo AcmeReviews que dependa de MagentoCatalog",
+			"Agrega un plugin after a Magento\\Catalog\\Model\\Product::getName",
+			"Dónde va el system.xml y cuál es su XSD?",
+			"Crea la tabla acmereview con clave foránea a catalogproductentity",
+			"Que opciones tiene bin/magento setup:static-content:deploy?",
+			"Que argumentos recibe la mutation addProductsToCart?"
+		],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:57.806Z"
+	},
+	"tiendanube-mcp": {
+		"version": "0.1.0",
+		"descripcionLarga": "Servidor MCP para desarrollar apps e integraciones en Tiendanube y Nuvemshop: documentación oficial en vivo, endpoints de la Admin API, scopes OAuth, eventos de webhook y scaffolding.",
+		"cambios": [
+			{
+				"version": "0.1.0",
+				"fecha": "2026-11-05T17:47:52Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "claude mcp add tiendanube -- npx -y @commenteme/tiendanube-mcp",
+				"bloque": {
+					"titulo": "Para todo el equipo · .mcp.json",
+					"codigo": "claude mcp add tiendanube --scope project -- npx -y @commenteme/tiendanube-mcp"
+				}
+			},
+			{
+				"cliente": "Claude Desktop",
+				"bloque": {
+					"titulo": "claude_desktop_config.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"tiendanube\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/tiendanube-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Cursor",
+				"bloque": {
+					"titulo": "~/.cursor/mcp.json o .cursor/mcp.json",
+					"codigo": "{\n  \"mcpServers\": {\n    \"tiendanube\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/tiendanube-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "VS Code",
+				"bloque": {
+					"titulo": ".vscode/mcp.json",
+					"codigo": "{\n  \"servers\": {\n    \"tiendanube\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@commenteme/tiendanube-mcp\"]\n    }\n  }\n}"
+				}
+			},
+			{
+				"cliente": "Codex",
+				"comando": "codex mcp add tiendanube -- npx -y @commenteme/tiendanube-mcp"
+			}
+		],
+		"herramientas": [
+			{
+				"grupo": "Herramientas",
+				"herramientas": [
+					{
+						"nombre": "search-docs",
+						"descripcion": "Sí"
+					},
+					{
+						"nombre": "read-doc",
+						"descripcion": "Sí"
+					},
+					{
+						"nombre": "lookup-endpoint",
+						"descripcion": "No"
+					},
+					{
+						"nombre": "lookup-scope",
+						"descripcion": "No"
+					},
+					{
+						"nombre": "lookup-webhook-event",
+						"descripcion": "No"
+					},
+					{
+						"nombre": "scaffold-webhook-handler",
+						"descripcion": "No"
+					},
+					{
+						"nombre": "scaffold-oauth-callback",
+						"descripcion": "No"
+					}
+				]
+			}
+		],
+		"ejemplos": [
+			"Que scope necesita POST /orders/{id}/fulfillment-orders/{id}/tracking-events?",
+			"Arma el receptor de webhooks para order/paid y app/uninstalled con la verificación de firma",
+			"Genera el flujo de instalación OAuth del app 1234",
+			"Que eventos de webhook hay para fulfillment orders?",
+			"Como funcionan los slots del checkout en NubeSDK?"
+		],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:58.280Z"
+	},
+	"vtex-io-agents": {
+		"version": null,
+		"descripcionLarga": "Plugin de Claude Code para VTEX IO: cinco subagentes mas el servidor MCP vtex-io-mcp, construidos sobre las skills oficiales de VTEX.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "/plugin marketplace add commentemeapp/vtex-io-agents",
+				"bloque": {
+					"titulo": "En Claude Code",
+					"codigo": "/plugin marketplace add commentemeapp/vtex-io-agents\n/plugin install vtex-io-agents@vtex-io-agents"
+				}
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:58.657Z"
+	},
+	"vtex-migration-agents": {
+		"version": null,
+		"descripcionLarga": "Subagente de Claude Code que migra storefronts VTEX: Legacy a VTEX IO, VTEX IO a FastStore o Legacy a FastStore. Con el servidor MCP vtex-io-mcp.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "/plugin marketplace add commentemeapp/vtex-migration-agents",
+				"bloque": {
+					"titulo": "En Claude Code",
+					"codigo": "/plugin marketplace add commentemeapp/vtex-migration-agents\n/plugin install vtex-migration-agents@vtex-migration-agents"
+				}
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:58.883Z"
+	},
+	"shopify-agents": {
+		"version": null,
+		"descripcionLarga": "Plugin de Claude Code para Shopify y Shopify Plus: subagentes con el servidor MCP oficial @shopify/dev-mcp, construidos sobre la skill oficial del Shopify AI Toolkit.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "/plugin marketplace add commentemeapp/shopify-agents",
+				"bloque": {
+					"titulo": "En Claude Code",
+					"codigo": "/plugin marketplace add commentemeapp/shopify-agents\n/plugin install shopify-agents@shopify-agents"
+				}
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:59.123Z"
+	},
+	"adobe-commerce-agents": {
+		"version": null,
+		"descripcionLarga": "Plugin de Claude Code para Adobe Commerce: cinco subagentes para el desarrollo PHP mas el servidor MCP adobe-commerce-mcp, construidos sobre adobe-commerce-skills.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "/plugin marketplace add commentemeapp/adobe-commerce-agents",
+				"bloque": {
+					"titulo": "En Claude Code",
+					"codigo": "/plugin marketplace add commentemeapp/adobe-commerce-agents\n/plugin install adobe-commerce-agents@adobe-commerce-agents"
+				}
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:59.347Z"
+	},
+	"tiendanube-agents": {
+		"version": null,
+		"descripcionLarga": "Subagentes de Claude Code para desarrollar y operar en Tiendanube y Nuvemshop, con el servidor MCP tiendanube-mcp y el Admin MCP oficial, sobre las skills tiendanube-skills.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "/plugin marketplace add commentemeapp/tiendanube-agents",
+				"bloque": {
+					"titulo": "En Claude Code",
+					"codigo": "/plugin marketplace add commentemeapp/tiendanube-agents\n/plugin install tiendanube-agents@tiendanube-agents"
+				}
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [
+			"Node 18 o mayor"
+		],
+		"actualizado": "2026-11-30T20:30:59.607Z"
+	},
+	"adobe-commerce-skills": {
+		"version": null,
+		"descripcionLarga": "Skills de agente para el desarrollo PHP de Adobe Commerce: módulos, di.xml, plugins, layout, db_schema, Web API, seguridad, cache, cron y deploy. Cada regla cita la documentación oficial.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "npx skills add commentemeapp/adobe-commerce-skills"
+			},
+			{
+				"cliente": "Varios agentes",
+				"comando": "npx skills add commentemeapp/adobe-commerce-skills -a claude-code -a codex -a cursor -a github-copilot -a gemini-cli"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:36.721Z"
+	},
+	"tiendanube-skills": {
+		"version": null,
+		"descripcionLarga": "Skills de agente para apps e integraciones en Tiendanube y Nuvemshop: Admin API, OAuth, webhooks, catálogo, pedidos, envío y pago, NubeSDK, apps del Admin, temas y ERP. Cada regla cita la documentación oficial.",
+		"cambios": [],
+		"instalacion": [
+			{
+				"cliente": "Claude Code",
+				"comando": "npx skills add commentemeapp/tiendanube-skills"
+			},
+			{
+				"cliente": "Varios agentes",
+				"comando": "npx skills add commentemeapp/tiendanube-skills -a claude-code -a codex -a cursor -a github-copilot -a gemini-cli"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:37.964Z"
+	},
+	"vtex-io-snippets": {
+		"version": "5.1.0",
+		"descripcionLarga": "Snippets for VTEX IO: extensión de VS Code para Store Framework, con snippets e IntelliSense de bloques y props en blocks, routes y contentSchemas, y autocompletado de las variables CSS de VTEX Style.",
+		"cambios": [
+			{
+				"version": "5.1.1",
+				"fecha": "2026-11-04T00:19:26Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "5.1.0",
+				"fecha": "2026-10-26T19:40:00Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "5.0.1",
+				"fecha": "2026-10-26T19:26:27Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "VS Code",
+				"comando": "ext install commenteme.vtex-io-intellisense",
+				"nota": "En Quick Open (Cmd/Ctrl + P)."
+			},
+			{
+				"cliente": "Terminal",
+				"comando": "code --install-extension commenteme.vtex-io-intellisense"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:39.257Z"
+	},
+	"shopify-snippets": {
+		"version": "0.2.1",
+		"descripcionLarga": "Snippets for Shopify: extensión de VS Code con snippets de Liquid y validación del {% schema %} de los temas, generados desde la documentación oficial.",
+		"cambios": [
+			{
+				"version": "0.2.3",
+				"fecha": "2026-11-04T22:54:45Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.2.2",
+				"fecha": "2026-11-04T00:19:55Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.2.1",
+				"fecha": "2026-10-26T19:44:36Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "VS Code",
+				"comando": "ext install commenteme.shopify-snippets",
+				"nota": "En Quick Open (Cmd/Ctrl + P)."
+			},
+			{
+				"cliente": "Terminal",
+				"comando": "code --install-extension commenteme.shopify-snippets"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:40.520Z"
+	},
+	"adobe-commerce-snippets": {
+		"version": "0.2.1",
+		"descripcionLarga": "Snippets for Adobe Commerce: extensión de VS Code con snippets de XML, PHP, phtml, RequireJS y GraphQL, y validación en vivo de los XML contra los XSD del proyecto.",
+		"cambios": [
+			{
+				"version": "0.2.3",
+				"fecha": "2026-11-04T22:54:26Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.2.2",
+				"fecha": "2026-11-04T00:20:10Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "0.2.1",
+				"fecha": "2026-10-26T19:46:19Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "VS Code",
+				"comando": "ext install commenteme.adobe-commerce-snippets",
+				"nota": "En Quick Open (Cmd/Ctrl + P)."
+			},
+			{
+				"cliente": "Terminal",
+				"comando": "code --install-extension commenteme.adobe-commerce-snippets"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:41.755Z"
+	},
+	"tiendanube-snippets": {
+		"version": null,
+		"descripcionLarga": "Snippets de Twig y validación del {% schema %} para temas de Tiendanube y Nuvemshop. Extensión de VS Code.",
+		"cambios": [
+			{
+				"version": "0.1.0",
+				"fecha": "2026-11-05T18:01:58Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "VS Code",
+				"comando": "ext install commenteme.tiendanube-snippets",
+				"nota": "En Quick Open (Cmd/Ctrl + P)."
+			},
+			{
+				"cliente": "Terminal",
+				"comando": "code --install-extension commenteme.tiendanube-snippets"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:43.069Z"
+	},
+	"atacama-theme": {
+		"version": "2.0.0",
+		"descripcionLarga": "Atacama Theme: Atacama Noche, Día y Azul, con la paleta del desierto de Atacama. Para VS Code y afines, Warp, iTerm2, Ghostty, Kitty, Alacritty, Windows Terminal y Chrome.",
+		"cambios": [
+			{
+				"version": "2.0.0",
+				"fecha": "2026-11-30T20:01:17Z",
+				"texto": "Seis temas con los colores del Atacama 2.0, el sistema de diseño de la commente.me: uno de día y uno de noche para commente.me, integram.me y smlk.me."
+			},
+			{
+				"version": "1.0.1",
+				"fecha": "2026-11-04T00:19:22Z",
+				"texto": "What's Changed"
+			},
+			{
+				"version": "1.0.0",
+				"fecha": "2026-11-03T23:43:44Z",
+				"texto": "What's Changed"
+			}
+		],
+		"instalacion": [
+			{
+				"cliente": "VS Code",
+				"comando": "ext install commenteme.atacama-theme",
+				"nota": "En Quick Open (Cmd/Ctrl + P)."
+			},
+			{
+				"cliente": "Terminal",
+				"comando": "code --install-extension commenteme.atacama-theme"
+			}
+		],
+		"herramientas": [],
+		"ejemplos": [],
+		"etiquetas": [],
+		"actualizado": "2026-11-30T20:30:44.276Z"
+	}
+}

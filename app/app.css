@@ -1,0 +1,288 @@
+/* dev.commente.me: só arrumação (grade, faixas, espaços) com os tokens do @zeluizr/tokens.
+   Cor, letra, medida e sombra: só variáveis. As peças são do @zeluizr/react e do @zeluizr/blocks. */
+
+body {
+	margin: 0;
+	font-family: var(--fonte);
+	background: var(--fondo);
+	color: var(--texto);
+}
+
+/* Logo de área «commente.me | dev» do tamanho do logo dos outros sites: 35 no computador, 27 no celular. */
+@media (max-width: 767px) {
+	.cabecera-dev .cm-area-logo {
+		--cm-area-h: 27px !important;
+	}
+}
+
+.contenedor {
+	width: min(var(--contenido-max-sitio), 100% - 2 * var(--grade-margen));
+	margin-inline: auto;
+}
+.texto-suave {
+	color: var(--texto-suave);
+}
+.texto-marca {
+	color: var(--base);
+}
+.mono {
+	font-family: var(--fonte-mono);
+}
+
+/* Faixa: conteúdo até 1440, 88 em cima e embaixo; 56 no celular. */
+.faixa {
+	padding-block: var(--s-22);
+	background: var(--fondo);
+}
+.faixa--sin-arriba {
+	padding-top: 0;
+}
+.faixa > .contenedor {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-6);
+}
+.faixa--herramienta > .contenedor {
+	gap: var(--s-12);
+}
+@media (max-width: 767px) {
+	.faixa {
+		padding-block: calc(var(--s-12) + var(--s-2));
+	}
+	.faixa--sin-arriba {
+		padding-top: 0;
+	}
+	.faixa--herramienta > .contenedor {
+		gap: var(--s-10);
+	}
+}
+
+.encabezado {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-3);
+}
+.encabezado > * {
+	margin: 0;
+}
+.sitio-h1,
+.sitio-h2 {
+	margin: 0;
+}
+
+/* Grade: 3 por linha no computador, 2 no tablet, 1 no celular; os cartões da mesma linha com a mesma altura. */
+.grade > li {
+	min-width: 0;
+}
+.grade {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--s-6);
+	align-items: stretch;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 768px) {
+	.grade--3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1280px) {
+	.grade--3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Catálogo no celular: 4 cartões e o botão «Ver las N herramientas». */
+.catalogo__mas {
+	display: none;
+	align-self: stretch;
+}
+@media (max-width: 767px) {
+	.catalogo--recortado > li:nth-child(n + 5) {
+		display: none;
+	}
+	.catalogo__mas {
+		display: inline-flex;
+		justify-content: center;
+	}
+}
+
+/* O terminal do hero: o Bloque de código sobre o azul, com a largura do lado direito; a linha longa rola dentro dele. */
+.cm-hero__lado {
+	min-width: 0;
+}
+.terminal {
+	width: 100%;
+	min-width: 0;
+}
+
+/* 67.2 · Herramienta */
+.dos-columnas {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--s-8);
+	align-items: start;
+}
+@media (min-width: 1024px) {
+	.dos-columnas {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.dos-columnas--centro {
+		align-items: center;
+	}
+}
+.presentacion {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--s-4);
+}
+.presentacion > p,
+.presentacion > h1 {
+	margin: 0;
+}
+.presentacion__icono {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--s-16);
+	height: var(--s-16);
+	border-radius: var(--r-panel);
+	background: var(--azul-claro);
+	color: var(--base);
+}
+.etiquetas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.acciones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-3);
+}
+.dos-columnas > * {
+	min-width: 0;
+}
+.instalacion,
+.bloque {
+	height: 100%;
+}
+.instalacion > .cm-card__body,
+.bloque > .cm-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-4);
+}
+.instalacion h2,
+.bloque h2,
+.bloque > .cm-card__body > p {
+	margin: 0;
+}
+.instalacion__panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-4);
+}
+.instalacion .app-cuerpo {
+	margin: 0;
+}
+.seccion {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-6);
+}
+.grupo {
+	height: 100%;
+}
+.grupo > p {
+	margin: 0;
+}
+.grupo__lista {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+.grupo__item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-1);
+	padding-block: var(--s-3);
+}
+.grupo__item + .grupo__item {
+	border-top: var(--grosor-borde) solid var(--borde);
+}
+.grupo__item dt {
+	font-size: 14px;
+	line-height: 21px;
+	color: var(--texto);
+}
+.grupo__item dd {
+	margin: 0;
+}
+.ejemplos,
+.cambios {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ejemplo {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--s-3);
+	padding: var(--s-3) var(--s-4);
+	border-radius: var(--r-control);
+	background: var(--azul-claro);
+	color: var(--texto);
+}
+.ejemplo svg {
+	flex: none;
+	margin-top: 2px;
+}
+.cambio {
+	display: flex;
+	align-items: center;
+	gap: var(--s-4);
+	padding-block: var(--s-3);
+}
+.cambio + .cambio {
+	border-top: var(--grosor-borde) solid var(--borde);
+}
+.enlace {
+	color: var(--base);
+	font-weight: var(--peso-medio);
+}
+
+/* O pie noite com estrelas, como no www (o SiteFooter do pacote é azul). */
+.pie-noche {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background: var(--p-noche-900);
+}
+.pie-noche__cielo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+.pie-noche .cm-site-footer {
+	background: transparent;
+}
+
+.error-simple {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-4);
+	width: min(var(--contenido-max-texto), 100% - 2 * var(--grade-margen));
+	margin: var(--s-22) auto;
+}

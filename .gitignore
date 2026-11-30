@@ -1,0 +1,18 @@
+# Dependencias y salidas de build
+node_modules/
+build/
+.react-router/
+
+# Variables locales: solo .env.example va al repositorio
+.env
+.env.*
+!.env.example
+
+# Pruebas
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Sistema
+.DS_Store
