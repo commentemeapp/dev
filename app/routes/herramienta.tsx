@@ -15,8 +15,8 @@ import {
 	type IconName
 } from "@zeluizr/react";
 import { Faixa } from "~/components/estructura";
-import { t } from "~/i18n/es";
-import { buscar, relacionadas, rutaDe, rutaDeTipo } from "~/lib/catalogo";
+import { idiomaDe, textos, useTextos } from "~/i18n";
+import { buscar, descripcionDe, relacionadas, rutaDe, rutaDeTipo } from "~/lib/catalogo";
 import { datosDe } from "~/lib/datos.server";
 import type { Instalacion } from "~/lib/enriquecer";
 import { env } from "~/lib/env.server";
@@ -27,17 +27,30 @@ export function loader({ params, request }: Route.LoaderArgs) {
 	const tipo = params.tipo ?? "tema";
 	const h = buscar(tipo, params.slug);
 	if (!h) throw new Response(null, { status: 404 });
+	const idioma = idiomaDe(new URL(request.url).pathname);
 	const d = datosDe(h);
-	const otras = relacionadas(h).map((o) => ({ ...o, version: datosDe(o).version }));
+	const otras = relacionadas(h).map((o) => ({
+		...o,
+		descripcion: descripcionDe(o, idioma),
+		version: datosDe(o).version
+	}));
 	// A instalação lida do README; se ainda não houver, o comando do catálogo.
 	const instalacion: Instalacion[] = d.instalacion.length
 		? d.instalacion
 		: [{ cliente: "Claude Code", comando: h.comando }];
-	return data({ h, d: { ...d, instalacion }, otras, url: `${env().APP_URL}${new URL(request.url).pathname}` });
+	// A descrição longa vem do README (em es): em pt e en vale a do catálogo traduzida.
+	const descripcionLarga = idioma === "es" ? d.descripcionLarga : null;
+	return data({
+		h: { ...h, descripcion: descripcionDe(h, idioma) },
+		d: { ...d, descripcionLarga, instalacion },
+		otras,
+		url: `${env().APP_URL}${new URL(request.url).pathname}`
+	});
 }
 
-export function meta({ loaderData: d }: Route.MetaArgs) {
+export function meta({ loaderData: d, location }: Route.MetaArgs) {
 	if (!d) return [];
+	const t = textos(idiomaDe(location.pathname));
 	const titulo = t.seo.herramienta(d.h.nombre);
 	const descripcion = d.d.descripcionLarga ?? d.h.descripcion;
 	return [
@@ -54,6 +67,7 @@ export function meta({ loaderData: d }: Route.MetaArgs) {
 }
 
 export default function HerramientaPagina() {
+	const t = useTextos();
 	const { h, d, otras } = useLoaderData<typeof loader>();
 	const toast = useToast();
 	const copiado = () => toast(t.toast.copiado);
@@ -195,7 +209,7 @@ export default function HerramientaPagina() {
 									type={t.tipos[o.tipo]}
 									name={o.nombre}
 									description={o.descripcion}
-									tags={etiquetasDe(o, o.version)}
+									tags={etiquetasDe(o, o.version, t)}
 									command={o.comando}
 									onCopied={copiado}
 									link={{ href: rutaDe(o), label: t.catalogo.verDetalles }}

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { t } from "../app/i18n/es";
+import { es as t } from "../app/i18n/es";
+import { en } from "../app/i18n/en";
+import { pt } from "../app/i18n/pt";
 
 test("o início mostra o hero, o catálogo e copiar mostra o toast", async ({ page, context }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -47,4 +49,24 @@ test("healthz, robots e sitemap", async ({ request }) => {
 	expect((await request.get("/healthz")).status()).toBe(200);
 	expect(await (await request.get("/sitemap.xml")).text()).toContain("/mcp/vtex-io-mcp");
 	expect((await request.get("/robots.txt")).status()).toBe(200);
+});
+
+test("pt e en: a mesma página no idioma, com hreflang e o seletor no pé", async ({ page }) => {
+	await page.goto("/pt/mcp");
+	await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+	await expect(page.getByRole("heading", { level: 1, name: pt.listas.mcp.titulo })).toBeVisible();
+	await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/mcp$/);
+	// Os links internos levam o prefixo do idioma (no celular o menu está recolhido: olha o DOM).
+	await expect(page.locator('a[href="/pt/agentes"]').first()).toBeAttached();
+	await expect(page.locator('a[href="/agentes"]')).toHaveCount(0);
+	await page.goto("/en");
+	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+	await expect(page.getByRole("heading", { level: 1, name: en.hero.titulo })).toBeVisible();
+	// Trocar de idioma no pé mantém a página.
+	await page.goto("/en/mcp");
+	await page.getByLabel(en.pie.idioma).selectOption("pt");
+	await expect(page).toHaveURL(/\/pt\/mcp$/);
+	const r = await page.goto("/en/nao-existe");
+	expect(r?.status()).toBe(404);
+	await expect(page.getByRole("heading", { level: 1, name: en.errores.paginas[404].titulo })).toBeVisible();
 });

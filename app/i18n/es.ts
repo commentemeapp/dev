@@ -1,6 +1,6 @@
 // Textos de la interfaz de dev.commente.me, en español de Chile con tuteo, copiados del Figma (página
-// 67). pt y en entran después como diccionarios hermanos. Los nombres de las herramientas y los
-// comandos salen de app/data/catalogo.json, no de aquí.
+// 67). Es el idioma base: pt.ts (Brasil) y en.ts (inglés genérico) tienen el mismo formato (tipo `Textos`
+// de ./index.ts). Los nombres de las herramientas y los comandos salen de app/data/catalogo.json.
 import type { Plataforma, Tipo } from "~/lib/catalogo";
 
 const WWW = "https://www.commente.me";
@@ -16,7 +16,7 @@ export interface TextoDeError {
 	enlace: readonly [string, AccionDeError];
 }
 
-export const t = {
+export const es = {
 	app: {
 		nombre: "dev.commente.me",
 		descripcion:

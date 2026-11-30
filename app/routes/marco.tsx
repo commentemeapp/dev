@@ -1,17 +1,23 @@
 import type { ReactNode } from "react";
-import { Outlet, useLocation, useRouteError } from "react-router";
+import { Outlet, useLocation, useNavigate, useRouteError } from "react-router";
 import { AreaLogo, CieloEstrellado, LinkProvider, SiteFooter, SiteHeader, ToastProvider } from "@zeluizr/react";
 import { EnlaceRouter } from "~/components/estructura";
 import { EscenaDeError, leerError } from "~/components/escena-de-error";
-import { t } from "~/i18n/es";
+import { conIdioma, IDIOMAS, LOCALES, sinIdioma, useIdioma, useTextos, type Idioma } from "~/i18n";
 
 /**
  * A moldura das telas da página 67: a Cabecera del sitio com o Logo de área «commente.me | dev» (35 no
  * computador, 27 no celular, como o logo dos outros sites) e o Pie del sitio noite com estrelas.
  */
 function Marco({ children, sinPie = false }: { children: ReactNode; sinPie?: boolean }) {
-	const { pathname } = useLocation();
+	const t = useTextos();
+	const idioma = useIdioma();
+	const navegar = useNavigate();
+	const { pathname: comIdioma, search, hash } = useLocation();
+	const pathname = sinIdioma(comIdioma);
 	const atual = t.menu.items.find((i) => (i.href === "/" ? pathname === "/" : pathname.startsWith(i.href)))?.href;
+	// Trocar de idioma mantém a mesma página (regra da skill): /mcp em pt é /pt/mcp.
+	const trocarIdioma = (novo: string) => navegar(`${conIdioma(pathname, novo as Idioma)}${search}${hash}`);
 	return (
 		<LinkProvider component={EnlaceRouter}>
 			<ToastProvider>
@@ -34,8 +40,9 @@ function Marco({ children, sinPie = false }: { children: ReactNode; sinPie?: boo
 							tagline={t.pie.tagline}
 							columns={t.pie.columnas}
 							legalLinks={t.pie.legales}
-							languages={t.pie.idiomas}
-							language="es"
+							languages={IDIOMAS.map((code) => ({ code, label: LOCALES[code].nombre }))}
+							language={idioma}
+							onLanguageChange={trocarIdioma}
 							languageLabel={t.pie.idioma}
 							legal={
 								<>
@@ -62,6 +69,7 @@ export default function Layout() {
 
 /** Erro em qualquer página: a Escena de error (Figma 68) com a cabecera, sem o pie, como no Figma. */
 export function ErrorBoundary() {
+	const t = useTextos();
 	const error = useRouteError();
 	const { estado, hora } = leerError(error);
 	if (estado >= 500) console.error(error);

@@ -1,6 +1,6 @@
 import { ErrorScene, ILUSTRACION_POR_CODIGO, type ErrorSceneAction, type IlustracionDeError } from "@zeluizr/blocks";
 import { isRouteErrorResponse, useRouteLoaderData } from "react-router";
-import { t, type AccionDeError, type TextoDeError } from "~/i18n/es";
+import { useTextos, type AccionDeError, type TextoDeError, type Textos } from "~/i18n";
 
 /**
  * Para onde vai cada ação da Escena de error (Figma 68). `null`: o destino ainda não existe (help.commente.me,
@@ -26,7 +26,7 @@ function accion([texto, tipo]: readonly [string, AccionDeError]): ErrorSceneActi
 }
 
 /** Os textos do código; um código sem tela própria usa a da família (4xx → 400, 5xx → 500). */
-function textoDe(estado: number, hora: string | null): TextoDeError {
+function textoDe(t: Textos, estado: number, hora: string | null): TextoDeError {
 	if (estado === 503) return t.errores.mantencion(hora);
 	return t.errores.paginas[estado as keyof typeof t.errores.paginas] ?? t.errores.paginas[estado >= 500 ? 500 : 400];
 }
@@ -41,7 +41,8 @@ export function leerError(error: unknown): { estado: number; hora: string | null
 /** A Escena de error com os textos do site e o id da solicitação (vem do loader do root). */
 export function EscenaDeError({ estado, hora = null }: { estado: number; hora?: string | null }) {
 	const raiz = useRouteLoaderData<{ solicitud?: string }>("root");
-	const texto = textoDe(estado, hora);
+	const t = useTextos();
+	const texto = textoDe(t, estado, hora);
 	const ilustracion: IlustracionDeError = ILUSTRACION_POR_CODIGO[estado] ?? (estado >= 500 ? "tormenta" : "brujula");
 	const pie =
 		estado === 503
