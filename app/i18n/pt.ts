@@ -158,6 +158,7 @@ export const pt: Textos = {
 		tema: ["VS Code", "Warp"]
 	},
 	toast: { copiado: "Comando copiado" },
+	copiar: { copiar: "Copiar", copiado: "Copiado" },
 	pie: {
 		tagline: "Agência de ecommerce e marketing digital.",
 		columnas: [

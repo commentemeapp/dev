@@ -3,6 +3,19 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.2.0] - 2026-11-30
+
+### Agregado
+
+- Marca de plataforma (Figma 12, 742:1268) en la tarjeta y en la cabecera de cada herramienta: el bloque con el color de
+  la plataforma y el logo oficial de VTEX o Shopify, o el nombre de Adobe Commerce y Tiendanube. El Atacama Theme sigue
+  con el ícono de tipo.
+- El botón «Copiar» en el idioma de la página (Copiar, Copy).
+
+### Cambiado
+
+- `@zeluizr/react` y `@zeluizr/tokens` 2.1.0: el «dev» del logo de la cabecera queda en la línea de base de commente.me.
+
 ## [1.1.0] - 2026-11-30
 
 ### Agregado
@@ -14,7 +27,6 @@ versiones siguen [SemVer](https://semver.org/lang/es/).
 
 ### Pendiente
 
-- El botón «Copiar» sigue en español en pt y en hasta publicar `@zeluizr/react` 2.1.0 (trae `copyLabel`).
 - Lo que se lee de los README (herramientas del servidor, «Pídelo así», cambios) sigue en español: los README son en
   español.
 

@@ -130,8 +130,24 @@ export default function HerramientaPagina() {
 					>
 						{d.instalacion.map((i) => (
 							<TabPanel key={i.cliente} value={i.cliente} className="instalacion__panel">
-								{i.comando ? <CopyField value={i.comando} mono label={i.comando} onCopied={copiado} /> : null}
-								{i.bloque ? <CodeBlock title={i.bloque.titulo} code={i.bloque.codigo} /> : null}
+								{i.comando ? (
+									<CopyField
+										value={i.comando}
+										mono
+										label={i.comando}
+										onCopied={copiado}
+										copyLabel={t.copiar.copiar}
+										copiedLabel={t.copiar.copiado}
+									/>
+								) : null}
+								{i.bloque ? (
+									<CodeBlock
+										title={i.bloque.titulo}
+										code={i.bloque.codigo}
+										copyLabel={t.copiar.copiar}
+										copiedLabel={t.copiar.copiado}
+									/>
+								) : null}
 								{i.nota ? <p className="app-cuerpo texto-suave">{i.nota}</p> : null}
 							</TabPanel>
 						))}
@@ -210,6 +226,8 @@ export default function HerramientaPagina() {
 						{otras.map((o) => (
 							<li key={o.slug}>
 								<ToolCard
+									copyLabel={t.copiar.copiar}
+									copiedLabel={t.copiar.copiado}
 									icon={o.icono as IconName}
 									platform={marcaDe(o)}
 									type={t.tipos[o.tipo]}

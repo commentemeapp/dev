@@ -79,7 +79,15 @@ export default function Inicio() {
 					description={t.hero.apoyo}
 					cta={t.hero.cta}
 					link={t.hero.enlace}
-					aside={<CodeBlock className="terminal" title={t.hero.terminal.titulo} code={t.hero.terminal.codigo} />}
+					aside={
+						<CodeBlock
+							className="terminal"
+							title={t.hero.terminal.titulo}
+							code={t.hero.terminal.codigo}
+							copyLabel={t.copiar.copiar}
+							copiedLabel={t.copiar.copiado}
+						/>
+					}
 					asideFramed={false}
 				/>
 			)}
@@ -145,6 +153,8 @@ function Catalogo({
 					{herramientas.map((h) => (
 						<li key={h.slug}>
 							<ToolCard
+								copyLabel={t.copiar.copiar}
+								copiedLabel={t.copiar.copiado}
 								icon={h.icono as IconName}
 								platform={marcaDe(h)}
 								type={t.tipos[h.tipo]}

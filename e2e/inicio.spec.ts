@@ -62,6 +62,8 @@ test("pt e en: a mesma página no idioma, com hreflang e o seletor no pé", asyn
 	await page.goto("/en");
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
 	await expect(page.getByRole("heading", { level: 1, name: en.hero.titulo })).toBeVisible();
+	// O «Copiar» do kit no idioma da página.
+	await expect(page.getByRole("button", { name: en.copiar.copiar }).first()).toBeVisible();
 	// Trocar de idioma no pé mantém a página.
 	await page.goto("/en/mcp");
 	await page.getByLabel(en.pie.idioma).selectOption("pt");
