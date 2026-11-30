@@ -72,3 +72,11 @@ export function descripcionDe(
 	if (idioma === "en") return h.descripcionEn ?? h.descripcion;
 	return h.descripcion;
 }
+
+/** A Marca de plataforma (Figma 12, 742:1268) da ferramenta: a cor e o logo da plataforma. Sem plataforma, nenhuma. */
+export function marcaDe(h: {
+	plataformas: Plataforma[];
+}): "vtex" | "shopify" | "adobe-commerce" | "tiendanube" | undefined {
+	const p = h.plataformas[0];
+	return p === "vtex-io" ? "vtex" : p;
+}

@@ -4,7 +4,16 @@ import { Button, CodeBlock, CtaBand, NavTabs, ResourceCard, ToolCard, useToast, 
 import { Hero } from "@zeluizr/blocks";
 import { Faixa } from "~/components/estructura";
 import { idiomaDe, textos, useTextos } from "~/i18n";
-import { descripcionDe, esPlataforma, filtrar, PLATAFORMAS, rutaDe, type Herramienta, type Tipo } from "~/lib/catalogo";
+import {
+	descripcionDe,
+	esPlataforma,
+	filtrar,
+	marcaDe,
+	PLATAFORMAS,
+	rutaDe,
+	type Herramienta,
+	type Tipo
+} from "~/lib/catalogo";
 import { todosLosDatos } from "~/lib/datos.server";
 import { env } from "~/lib/env.server";
 import { etiquetasDe } from "~/lib/presentacion";
@@ -70,7 +79,15 @@ export default function Inicio() {
 					description={t.hero.apoyo}
 					cta={t.hero.cta}
 					link={t.hero.enlace}
-					aside={<CodeBlock className="terminal" title={t.hero.terminal.titulo} code={t.hero.terminal.codigo} />}
+					aside={
+						<CodeBlock
+							className="terminal"
+							title={t.hero.terminal.titulo}
+							code={t.hero.terminal.codigo}
+							copyLabel={t.copiar.copiar}
+							copiedLabel={t.copiar.copiado}
+						/>
+					}
 					asideFramed={false}
 				/>
 			)}
@@ -136,7 +153,10 @@ function Catalogo({
 					{herramientas.map((h) => (
 						<li key={h.slug}>
 							<ToolCard
+								copyLabel={t.copiar.copiar}
+								copiedLabel={t.copiar.copiado}
 								icon={h.icono as IconName}
+								platform={marcaDe(h)}
 								type={t.tipos[h.tipo]}
 								name={h.nombre}
 								description={h.descripcion}

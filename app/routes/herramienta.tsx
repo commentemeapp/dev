@@ -8,6 +8,7 @@ import {
 	CodeBlock,
 	CopyField,
 	Icon,
+	PlatformMark,
 	TabPanel,
 	Tabs,
 	ToolCard,
@@ -16,7 +17,7 @@ import {
 } from "@zeluizr/react";
 import { Faixa } from "~/components/estructura";
 import { idiomaDe, textos, useTextos } from "~/i18n";
-import { buscar, descripcionDe, relacionadas, rutaDe, rutaDeTipo } from "~/lib/catalogo";
+import { buscar, descripcionDe, marcaDe, relacionadas, rutaDe, rutaDeTipo } from "~/lib/catalogo";
 import { datosDe } from "~/lib/datos.server";
 import type { Instalacion } from "~/lib/enriquecer";
 import { env } from "~/lib/env.server";
@@ -92,9 +93,13 @@ export default function HerramientaPagina() {
 
 			<div className="dos-columnas dos-columnas--centro">
 				<div className="presentacion">
-					<span className="presentacion__icono">
-						<Icon name={h.icono as IconName} size={40} family="pagina" />
-					</span>
+					{marcaDe(h) ? (
+						<PlatformMark platform={marcaDe(h)!} />
+					) : (
+						<span className="presentacion__icono">
+							<Icon name={h.icono as IconName} size={40} family="pagina" />
+						</span>
+					)}
 					<p className="sitio-eyebrow texto-marca">{[t.tipos[h.tipo], plataforma].filter(Boolean).join(" · ")}</p>
 					<h1 className="sitio-h1">{h.nombre}</h1>
 					<p className="sitio-cuerpo texto-suave">{d.descripcionLarga ?? h.descripcion}</p>
@@ -125,8 +130,24 @@ export default function HerramientaPagina() {
 					>
 						{d.instalacion.map((i) => (
 							<TabPanel key={i.cliente} value={i.cliente} className="instalacion__panel">
-								{i.comando ? <CopyField value={i.comando} mono label={i.comando} onCopied={copiado} /> : null}
-								{i.bloque ? <CodeBlock title={i.bloque.titulo} code={i.bloque.codigo} /> : null}
+								{i.comando ? (
+									<CopyField
+										value={i.comando}
+										mono
+										label={i.comando}
+										onCopied={copiado}
+										copyLabel={t.copiar.copiar}
+										copiedLabel={t.copiar.copiado}
+									/>
+								) : null}
+								{i.bloque ? (
+									<CodeBlock
+										title={i.bloque.titulo}
+										code={i.bloque.codigo}
+										copyLabel={t.copiar.copiar}
+										copiedLabel={t.copiar.copiado}
+									/>
+								) : null}
 								{i.nota ? <p className="app-cuerpo texto-suave">{i.nota}</p> : null}
 							</TabPanel>
 						))}
@@ -205,7 +226,10 @@ export default function HerramientaPagina() {
 						{otras.map((o) => (
 							<li key={o.slug}>
 								<ToolCard
+									copyLabel={t.copiar.copiar}
+									copiedLabel={t.copiar.copiado}
 									icon={o.icono as IconName}
+									platform={marcaDe(o)}
 									type={t.tipos[o.tipo]}
 									name={o.nombre}
 									description={o.descripcion}

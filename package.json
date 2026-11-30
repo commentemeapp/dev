@@ -2,7 +2,7 @@
 	"name": "dev",
 	"description": "Vitrina de las herramientas abiertas de la commente.me: servidores MCP, agentes y skills para Claude Code, snippets para VS Code y el Atacama Theme.",
 	"private": true,
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"type": "module",
 	"engines": {
 		"node": ">=24"
@@ -27,8 +27,8 @@
 		"@react-router/node": "^8.5.3",
 		"@zeluizr/blocks": "^2.1.0",
 		"@zeluizr/icons": "^2.0.0",
-		"@zeluizr/react": "^2.0.0",
-		"@zeluizr/tokens": "^2.0.0",
+		"@zeluizr/react": "^2.1.0",
+		"@zeluizr/tokens": "^2.1.0",
 		"compression": "^1.8.2",
 		"express": "^5.3.0",
 		"isbot": "^5.2.5",
