@@ -23,10 +23,16 @@ npm run test:e2e   # Playwright contra o build, escritorio e celular
 
 Antes de pedir o OK para `main`: `npm run build` + `npm start` com `APP_URL=http://localhost:44181 PORT=44181`.
 
+## Produção
+
+Railway, projeto commente.me, serviço `dev.commente.me` (`7ad63166-bf33-4e20-b3be-ffeb04a071cf`), criado em 30/11/2026:
+Railpack, `node server.js`, healthcheck `/healthz`, porta 8080, domínio `dev.commente.me`. Variáveis: `APP_URL`,
+`APP_ENV=produccion`, `PORT`, `NPM_TOKEN` (referência a `${{"commente.me".NPM_TOKEN}}`) e `RAILPACK_INSTALL_CMD`. A fonte
+(`commentemeapp/dev`, branch `main`) entra com a primeira release.
+
 ## Armadilhas
 
 - Os `@zeluizr/*` são privados: `npm ci` precisa de `NPM_TOKEN` (`.npmrc`).
 - A API do GitHub sem token permite 60 consultas por hora; `npm run datos` faz ~30. Com `GITHUB_TOKEN`, sobe para 5.000.
   Se falhar, fica o valor anterior: nunca apagar o `enriquecido.json` à mão.
 - A renovação diária roda no próprio servidor (sem GitHub Actions: o Actions da org está bloqueado por cobrança).
-- `tiendanube-snippets` não está publicado no Marketplace: o comando do cartão ainda não funciona para quem copia.
