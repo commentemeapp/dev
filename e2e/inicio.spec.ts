@@ -25,7 +25,9 @@ test("a página da ferramenta e a 404", async ({ page }) => {
 	await expect(page.getByRole("tab", { name: "Codex" })).toBeVisible();
 	const r = await page.goto("/mcp/nao-existe");
 	expect(r?.status()).toBe(404);
-	await expect(page.getByRole("heading", { name: t.errores.noEncontrada })).toBeVisible();
+	await expect(page.getByRole("heading", { level: 1, name: t.errores.paginas[404].titulo })).toBeVisible();
+	await expect(page.getByText(/^Código 404 · Solicitud [0-9A-F]{4}-[0-9A-F]{4}$/)).toBeVisible();
+	expect(r?.headers()["x-solicitud"]).toMatch(/^[0-9A-F]{4}-[0-9A-F]{4}$/);
 });
 
 for (const largura of [1920, 390]) {

@@ -14,3 +14,7 @@ versiones siguen [SemVer](https://semver.org/lang/es/).
   renueva una vez al día y, si algo falla, se queda con el último valor.
 - Copiar un comando muestra «Copiado» y el toast «Comando copiado».
 - SEO: title, description, canonical y Open Graph por página, `sitemap.xml` y `robots.txt` (solo `produccion` se indexa).
+- Páginas de error con la Escena de error de `@zeluizr/blocks` 2.1.0 (página 68 del Figma): 400, 401, 403, 404, 429,
+  500, 502, 503 y 504, con los textos en `app/i18n/es.ts`. Abajo, el código y el id de la solicitud (`X-Solicitud`), que
+  también queda en el log de cada error. Las acciones cuyo destino todavía no existe (centro de ayuda, estado del
+  servicio, entrar) no aparecen.

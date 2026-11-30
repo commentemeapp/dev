@@ -5,6 +5,17 @@ import type { Plataforma, Tipo } from "~/lib/catalogo";
 
 const WWW = "https://www.commente.me";
 
+/** As ações da Escena de error: link (se o destino existir) ou botão («reintentar», «atras»). */
+export type AccionDeError = "inicio" | "reintentar" | "atras" | "ayuda" | "estado" | "entrar" | "recuperar" | "soporte";
+
+export interface TextoDeError {
+	eyebrow: string;
+	titulo: string;
+	apoyo: string;
+	cta: readonly [string, AccionDeError];
+	enlace: readonly [string, AccionDeError];
+}
+
 export const t = {
 	app: {
 		nombre: "dev.commente.me",
@@ -183,15 +194,83 @@ export const t = {
 		},
 		herramienta: (nombre: string) => `${nombre} · dev.commente.me`
 	},
+	// Escena de error (Figma 68): textos copiados do Figma. A ação é [texto, destino]; o destino vira link ou botão
+	// em app/components/escena-de-error.tsx, e não aparece enquanto não existe.
 	errores: {
-		titulo: "Algo salió mal",
-		detalle: "No fue posible cargar esta página. Inténtalo de nuevo en unos instantes.",
-		noEncontrada: "No encontramos esta página.",
-		noEncontradaDetalle: "Puede que el enlace esté roto o que la página se haya movido.",
-		accesoDenegado: "Acceso denegado",
 		origenNoPermitido: "Origen no permitido",
-		volver: "Volver al inicio",
-		verHerramientas: "Ver herramientas"
+		codigo: "Código",
+		solicitud: "Solicitud",
+		estado: "status.commente.me",
+		paginas: {
+			400: {
+				eyebrow: "Error 400 · No pudimos leer la solicitud",
+				titulo: "Ese mensaje llegó lleno de arena.",
+				apoyo: "No pudimos leer lo que enviaste. Revisa la dirección o el formulario y prueba de nuevo.",
+				cta: ["Volver atrás", "atras"],
+				enlace: ["Ir al inicio", "inicio"]
+			},
+			401: {
+				eyebrow: "Error 401 · Tienes que entrar",
+				titulo: "Para cruzar el desierto, primero entra.",
+				apoyo: "Tu sesión no está abierta o venció. Entra y te llevamos de vuelta a donde estabas.",
+				cta: ["Entrar", "entrar"],
+				enlace: ["Recuperar el acceso", "recuperar"]
+			},
+			403: {
+				eyebrow: "Error 403 · No tienes acceso",
+				titulo: "Este oasis es privado.",
+				apoyo: "Tu cuenta no tiene acceso a esta parte. Si crees que deberías, pídeselo a quien administra tu cuenta.",
+				cta: ["Volver al inicio", "inicio"],
+				enlace: ["Hablar con soporte", "soporte"]
+			},
+			404: {
+				eyebrow: "Error 404 · Página no encontrada",
+				titulo: "Esta página es un espejismo.",
+				apoyo: "Parecía estar aquí, pero era puro calor. Puede que el enlace esté roto o que la página se haya movido.",
+				cta: ["Volver al inicio", "inicio"],
+				enlace: ["Buscar en el centro de ayuda", "ayuda"]
+			},
+			429: {
+				eyebrow: "Error 429 · Demasiadas solicitudes",
+				titulo: "Mas despacio, que el desierto es largo.",
+				apoyo: "Hiciste muchas solicitudes en poco tiempo. Espera un minuto y vuelve a intentarlo.",
+				cta: ["Intentar de nuevo", "reintentar"],
+				enlace: ["Ver el estado del servicio", "estado"]
+			},
+			500: {
+				eyebrow: "Error 500 · Falla de nuestro lado",
+				titulo: "Nos agarró una tormenta de arena.",
+				apoyo: "Algo falló de nuestro lado, no del tuyo. Ya nos llegó el aviso y lo estamos revisando.",
+				cta: ["Intentar de nuevo", "reintentar"],
+				enlace: ["Ver el estado del servicio", "estado"]
+			},
+			502: {
+				eyebrow: "Error 502 · Un servicio respondió mal",
+				titulo: "La caravana se perdió en el camino.",
+				apoyo: "Un servicio que usamos no respondió bien. Prueba de nuevo en unos minutos.",
+				cta: ["Intentar de nuevo", "reintentar"],
+				enlace: ["Ver el estado del servicio", "estado"]
+			},
+			504: {
+				eyebrow: "Error 504 · Un servicio no respondió a tiempo",
+				titulo: "Se hizo de noche esperando la respuesta.",
+				apoyo: "Un servicio tardó demasiado en responder. Prueba de nuevo en unos minutos.",
+				cta: ["Intentar de nuevo", "reintentar"],
+				enlace: ["Ver el estado del servicio", "estado"]
+			}
+		} satisfies Record<number, TextoDeError>,
+		// 503: a hora de volta vem do erro (`throw data({ hasta: "14:00" }, { status: 503 })`); sem ela, o texto sem hora.
+		mantencion: (hora: string | null): TextoDeError => ({
+			eyebrow: hora ? `En mantención · Volvemos a las ${hora}` : "En mantención",
+			titulo: "Estamos barriendo la arena.",
+			apoyo: hora
+				? `Hacemos una mantención programada hasta las ${hora}, hora de Chile. Tu tienda sigue vendiendo mientras tanto.`
+				: "Hacemos una mantención programada. Tu tienda sigue vendiendo mientras tanto.",
+			cta: ["Ver el estado del servicio", "estado"],
+			enlace: ["Volver al inicio", "inicio"]
+		}),
+		pieMantencion: (hora: string | null) => (hora ? `Mantención · hasta las ${hora}` : "Mantención"),
+		titulo: (estado: number) => (estado === 404 ? "Página no encontrada" : `Error ${estado}`)
 	}
 } as const;
 

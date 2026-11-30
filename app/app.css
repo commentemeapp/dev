@@ -279,10 +279,7 @@ body {
 	background: transparent;
 }
 
-.error-simple {
-	display: flex;
-	flex-direction: column;
-	gap: var(--s-4);
-	width: min(var(--contenido-max-texto), 100% - 2 * var(--grade-margen));
-	margin: var(--s-22) auto;
+/* O Logo de área tem texto («dev»), e o link do logo da cabecera vem sublinhado do @zeluizr/react 2.0.0. */
+.cabecera-dev .cm-site-header__logo {
+	text-decoration: none;
 }

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import "@zeluizr/tokens/tokens.css";
 import "@zeluizr/tokens/tipo.css";
 import "@zeluizr/react/styles.css";
 import "@zeluizr/blocks/styles.css";
 import "./app.css";
+import { EscenaDeError, leerError } from "./components/escena-de-error";
 import { t } from "./i18n/es";
 import { env } from "./lib/env.server";
 
@@ -47,6 +48,12 @@ const seguridad: Route.MiddlewareFunction = async ({ request }, next) => {
 
 export const middleware: Route.MiddlewareFunction[] = [seguridad];
 
+// O id da solicitação (server.js) para o rodapé da Escena de error. Em `npm run dev` não há server.js: sorteia.
+export function loader({ request }: Route.LoaderArgs) {
+	const solicitud = request.headers.get("x-solicitud") ?? crypto.randomUUID().slice(0, 9).toUpperCase();
+	return { solicitud };
+}
+
 export function Layout({ children }: { children: ReactNode }) {
 	return (
 		<html lang="es-CL">
@@ -69,17 +76,16 @@ export default function App() {
 	return <Outlet />;
 }
 
-// Erro fora do layout (o middleware de origem, uma variável de ambiente que falta): a mensagem
-// simples. Os erros das páginas ficam com o ErrorBoundary de app/routes/marco.tsx, com a cabecera.
+// Erro fora do layout (o middleware de origem, uma variável de ambiente que falta): a Escena de error sem a
+// cabecera. Os erros das páginas ficam com o ErrorBoundary de app/routes/marco.tsx, com a cabecera.
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	const estado = isRouteErrorResponse(error) ? error.status : 500;
-	if (!isRouteErrorResponse(error)) console.error(error);
+	const { estado, hora } = leerError(error);
+	if (estado >= 500) console.error(error);
 	return (
-		<main className="error-simple">
-			<p className="sitio-eyebrow">Error {estado}</p>
-			<h1 className="sitio-h2">{estado === 403 ? t.errores.accesoDenegado : t.errores.titulo}</h1>
-			<p className="sitio-cuerpo">{t.errores.detalle}</p>
-			<a href="/">{t.errores.volver}</a>
-		</main>
+		<>
+			<title>{`${t.errores.titulo(estado)} · ${t.app.nombre}`}</title>
+			<meta name="robots" content="noindex" />
+			<EscenaDeError estado={estado} hora={hora} />
+		</>
 	);
 }

@@ -24,7 +24,7 @@
 	"dependencies": {
 		"@react-router/express": "^8.5.3",
 		"@react-router/node": "^8.5.3",
-		"@zeluizr/blocks": "^2.0.0",
+		"@zeluizr/blocks": "^2.1.0",
 		"@zeluizr/icons": "^2.0.0",
 		"@zeluizr/react": "^2.0.0",
 		"@zeluizr/tokens": "^2.0.0",
