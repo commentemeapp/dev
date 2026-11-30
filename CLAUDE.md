@@ -7,6 +7,10 @@ Code, snippets para VS Code e o Atacama Theme). Repositório público `commentem
 
 - **Telas:** Figma «commente.me» (`rVP5Es1pvRWfo0D4MR0Wto`), página **67 · dev.commente.me**: 67.1 Inicio
   (`648:5662` e `648:6062`) e 67.2 Herramienta (`648:6180` e `648:6580`). Rotas no quadro 50.2.
+- **Idiomas (30/11/2026):** es sem prefixo, `/pt` (Brasil) e `/en` (inglês genérico), as mesmas páginas (`app/routes.ts`
+  repete o layout com `prefix`). Textos em `app/i18n/{es,pt,en}.ts` com o tipo `Textos` de `app/i18n/index.ts`; os hrefs
+  dos dicionários não levam idioma: o `EnlaceRouter` põe o prefixo. Descrições do catálogo em `descripcionPt` e
+  `descripcionEn`. O que vem dos README fica em espanhol.
 - **Catálogo:** `app/data/catalogo.json`, à mão. O comando de instalação de cada ferramenta é conferido no README e
   no `package.json` do repositório dela, nunca copiado do Figma (o Figma tinha comandos supostos).
 - **Peças:** só `@zeluizr/react` e `@zeluizr/blocks` (o bloco Hero é o mesmo de todos os sites). `app/app.css` é só

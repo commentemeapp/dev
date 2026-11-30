@@ -3,8 +3,8 @@ import { data, useLoaderData } from "react-router";
 import { Button, CodeBlock, CtaBand, NavTabs, ResourceCard, ToolCard, useToast, type IconName } from "@zeluizr/react";
 import { Hero } from "@zeluizr/blocks";
 import { Faixa } from "~/components/estructura";
-import { t } from "~/i18n/es";
-import { esPlataforma, filtrar, PLATAFORMAS, rutaDe, type Herramienta, type Tipo } from "~/lib/catalogo";
+import { idiomaDe, textos, useTextos } from "~/i18n";
+import { descripcionDe, esPlataforma, filtrar, PLATAFORMAS, rutaDe, type Herramienta, type Tipo } from "~/lib/catalogo";
 import { todosLosDatos } from "~/lib/datos.server";
 import { env } from "~/lib/env.server";
 import { etiquetasDe } from "~/lib/presentacion";
@@ -19,8 +19,13 @@ export function loader({ params, request }: Route.LoaderArgs) {
 	const url = new URL(request.url);
 	const parametro = url.searchParams.get("plataforma");
 	const plataforma = esPlataforma(parametro) ? parametro : undefined;
+	const idioma = idiomaDe(url.pathname);
 	const datos = todosLosDatos();
-	const herramientas = filtrar({ tipo, plataforma }).map((h) => ({ ...h, version: datos[h.slug]?.version ?? null }));
+	const herramientas = filtrar({ tipo, plataforma }).map((h) => ({
+		...h,
+		descripcion: descripcionDe(h, idioma),
+		version: datos[h.slug]?.version ?? null
+	}));
 	return data({
 		tipo: tipo ?? null,
 		plataforma: plataforma ?? null,
@@ -30,8 +35,9 @@ export function loader({ params, request }: Route.LoaderArgs) {
 	});
 }
 
-export function meta({ loaderData: d }: Route.MetaArgs) {
+export function meta({ loaderData: d, location }: Route.MetaArgs) {
 	if (!d) return [];
+	const t = textos(idiomaDe(location.pathname));
 	const lista = d.tipo ? t.listas[d.tipo as Lista] : null;
 	const titulo = lista ? `${lista.titulo} · ${t.app.nombre}` : t.seo.inicio.titulo;
 	const descripcion = lista ? lista.apoyo : t.seo.inicio.descripcion;
@@ -52,6 +58,7 @@ export function meta({ loaderData: d }: Route.MetaArgs) {
 type Fila = Herramienta & { version: string | null };
 
 export default function Inicio() {
+	const t = useTextos();
 	const d = useLoaderData<typeof loader>();
 	const lista = d.tipo ? t.listas[d.tipo as Lista] : null;
 	return (
@@ -108,6 +115,7 @@ function Catalogo({
 	titulo?: string;
 	apoyo?: string;
 }) {
+	const t = useTextos();
 	const toast = useToast();
 	const [todas, setTodas] = useState(false);
 	const base = tipo ? `/${tipo}` : "/";
@@ -132,7 +140,7 @@ function Catalogo({
 								type={t.tipos[h.tipo]}
 								name={h.nombre}
 								description={h.descripcion}
-								tags={etiquetasDe(h, h.version)}
+								tags={etiquetasDe(h, h.version, t)}
 								command={h.comando}
 								onCopied={() => toast(t.toast.copiado)}
 								link={{ href: rutaDe(h), label: t.catalogo.verDetalles }}

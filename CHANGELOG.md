@@ -3,6 +3,21 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.1.0] - 2026-11-30
+
+### Agregado
+
+- dev.commente.me en portugués de Brasil (`/pt`) y en inglés (`/en`), además del español (sin prefijo). Mismas páginas,
+  con `hreflang`, `og:locale`, `lang` del HTML y el sitemap con las tres versiones. El selector del pie cambia de idioma
+  y mantiene la página. Los textos están en `app/i18n/{es,pt,en}.ts` y las descripciones del catálogo en
+  `descripcionPt` y `descripcionEn`. En pt, Tiendanube aparece como Nuvemshop.
+
+### Pendiente
+
+- El botón «Copiar» sigue en español en pt y en hasta publicar `@zeluizr/react` 2.1.0 (trae `copyLabel`).
+- Lo que se lee de los README (herramientas del servidor, «Pídelo así», cambios) sigue en español: los README son en
+  español.
+
 ## [1.0.1] - 2026-11-30
 
 ### Corregido

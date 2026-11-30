@@ -11,6 +11,8 @@ export interface Herramienta {
 	nombre: string;
 	plataformas: Plataforma[];
 	descripcion: string;
+	descripcionPt?: string;
+	descripcionEn?: string;
 	repo: string;
 	npm: string | null;
 	marketplace: string | null;
@@ -59,4 +61,14 @@ export function relacionadas(h: Herramienta): Herramienta[] {
 	return CATALOGO.filter(
 		(o) => o.slug !== h.slug && (plataforma ? o.plataformas.includes(plataforma) : o.tipo === "snippets")
 	).slice(0, 3);
+}
+
+/** A descrição no idioma da página (o catálogo traz es, pt e en); sem tradução, a de es. */
+export function descripcionDe(
+	h: Pick<Herramienta, "descripcion" | "descripcionPt" | "descripcionEn">,
+	idioma: "es" | "pt" | "en"
+): string {
+	if (idioma === "pt") return h.descripcionPt ?? h.descripcion;
+	if (idioma === "en") return h.descripcionEn ?? h.descripcion;
+	return h.descripcion;
 }
