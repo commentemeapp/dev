@@ -3,6 +3,12 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.0.1] - 2026-11-30
+
+### Corregido
+
+- El favicon es el ladrillo de commente.me, el mismo de www.commente.me (salía el de la plantilla).
+
 ## [1.0.0] - 2026-11-30
 
 ### Agregado
