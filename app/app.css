@@ -113,9 +113,77 @@ body {
 .cm-hero__lado {
 	min-width: 0;
 }
-.terminal {
+/* Terminal do hero com o Atacama Noche Estrellada (atacama-theme/warp/atacama_noche_estrellada.yaml). Exceção à regra
+   de só tokens, decidida pelo Ze em 01/12/2026: as cores são as do tema, não do @zeluizr/tokens. */
+.terminal-atacama {
+	--ne-fondo: #0b1724;
+	--ne-cabecera: #17293b;
+	--ne-texto: #e7eef3;
+	--ne-azul: #7fbbd8;
+	--ne-amarillo: #ffbd38;
+	--ne-verde: #6fd3a0;
+	--ne-cian: #8ebedc;
+	--ne-gris: #5f7587;
 	width: 100%;
 	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--ne-cabecera);
+	border-radius: var(--r-control);
+	background: var(--ne-fondo);
+	color: var(--ne-texto);
+	box-shadow: var(--sombra-vitrina);
+}
+.terminal-atacama__cabecera {
+	display: flex;
+	align-items: center;
+	gap: var(--s-3);
+	padding: var(--s-1) var(--s-3);
+	background: var(--ne-cabecera);
+}
+.terminal-atacama__luces {
+	display: inline-flex;
+	gap: 6px;
+}
+.terminal-atacama__luces i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--ne-gris);
+}
+.terminal-atacama__titulo {
+	flex: 1;
+	font-size: 12px;
+	line-height: 17px;
+	font-weight: var(--peso-forte);
+	color: var(--ne-cian);
+}
+.terminal-atacama__cabecera .cm-button {
+	color: var(--ne-azul);
+}
+.terminal-atacama__pre {
+	margin: 0;
+	padding: var(--s-3) var(--s-4);
+	overflow-x: auto;
+	font-family: var(--fonte-mono);
+	font-size: 13px;
+	line-height: 20px;
+	font-weight: var(--peso-medio);
+}
+.terminal-atacama__linea--comando .terminal-atacama__marca {
+	color: var(--ne-azul);
+}
+.terminal-atacama__linea--pedido .terminal-atacama__marca {
+	color: var(--ne-amarillo);
+}
+.terminal-atacama__linea--ferramenta {
+	color: var(--ne-azul);
+}
+.terminal-atacama__linea--ferramenta .terminal-atacama__marca {
+	color: var(--ne-verde);
+}
+.terminal-atacama__linea--salida {
+	color: var(--ne-cian);
 }
 
 /* 67.2 · Herramienta */
