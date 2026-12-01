@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { data, useLoaderData } from "react-router";
-import { Button, CodeBlock, CtaBand, NavTabs, ResourceCard, ToolCard, useToast, type IconName } from "@zeluizr/react";
+import { Button, CtaBand, NavTabs, ResourceCard, ToolCard, useToast, type IconName } from "@zeluizr/react";
 import { Hero } from "@zeluizr/blocks";
 import { Faixa } from "~/components/estructura";
+import { Terminal } from "~/components/terminal";
 import { idiomaDe, textos, useTextos } from "~/i18n";
 import {
 	descripcionDe,
@@ -80,12 +81,11 @@ export default function Inicio() {
 					cta={t.hero.cta}
 					link={t.hero.enlace}
 					aside={
-						<CodeBlock
-							className="terminal"
-							title={t.hero.terminal.titulo}
-							code={t.hero.terminal.codigo}
-							copyLabel={t.copiar.copiar}
-							copiedLabel={t.copiar.copiado}
+						<Terminal
+							titulo={t.hero.terminal.titulo}
+							codigo={t.hero.terminal.codigo}
+							copiar={t.copiar.copiar}
+							copiado={t.copiar.copiado}
 						/>
 					}
 					asideFramed={false}
