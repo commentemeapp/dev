@@ -351,3 +351,28 @@ body {
 .cabecera-dev .cm-site-header__logo {
 	text-decoration: none;
 }
+
+/* Capturas do VS Code na página da ferramenta (app/lib/capturas.ts). */
+.capturas {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--s-6);
+}
+@media (min-width: 1024px) {
+	.capturas--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.captura {
+	display: grid;
+	gap: var(--s-2);
+	margin: 0;
+}
+.captura img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--borde);
+	border-radius: var(--r-control);
+	box-shadow: var(--sombra-vitrina);
+}
