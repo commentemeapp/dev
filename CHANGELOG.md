@@ -3,6 +3,14 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.4.0] - 2026-12-01
+
+### Agregado
+
+- Capturas reales de VS Code en la página de cada extensión, con los temas de commente.me: el archivo que deja el
+  snippet en el Atacama Noche Estrellada (VTEX IO, Shopify, Adobe Commerce y Tiendanube) y, en la del Atacama Theme, el
+  mismo código en Noche Estrellada y Cielo Abierto. Sección «Así se ve en VS Code», en los tres idiomas.
+
 ## [1.3.0] - 2026-12-01
 
 ### Cambiado
