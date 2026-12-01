@@ -3,6 +3,13 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.3.0] - 2026-12-01
+
+### Cambiado
+
+- La terminal del inicio con los colores del Atacama Noche Estrellada: fondo `#0B1724`, el `$` en azul claro, el pedido
+  a Claude en amarillo y la herramienta del MCP en verde. «Copiar» copia solo los comandos, sin el `$`.
+
 ## [1.2.1] - 2026-12-01
 
 ### Cambiado
