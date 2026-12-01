@@ -2,7 +2,7 @@
 	"name": "dev",
 	"description": "Vitrina de las herramientas abiertas de la commente.me: servidores MCP, agentes y skills para Claude Code, snippets para VS Code y el Atacama Theme.",
 	"private": true,
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"type": "module",
 	"engines": {
 		"node": ">=24"

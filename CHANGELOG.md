@@ -3,6 +3,13 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.2.1] - 2026-12-01
+
+### Cambiado
+
+- El selector de idioma del pie dice «Español», sin «Chile». Solo el portugués lleva país (Português · Brasil); el
+  inglés sigue como «English».
+
 ## [1.2.0] - 2026-11-30
 
 ### Agregado

@@ -119,7 +119,7 @@
 			"Node 18 o mayor",
 			"Official MCP Registry"
 		],
-		"actualizado": "2026-12-01T15:32:40.550Z"
+		"actualizado": "2026-12-01T15:33:35.263Z"
 	},
 	"adobe-commerce-mcp": {
 		"version": "0.2.0",
@@ -234,7 +234,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:42.185Z"
+		"actualizado": "2026-12-01T15:33:35.812Z"
 	},
 	"tiendanube-mcp": {
 		"version": "0.1.0",
@@ -326,7 +326,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:43.524Z"
+		"actualizado": "2026-12-01T15:33:36.211Z"
 	},
 	"vtex-io-agents": {
 		"version": null,
@@ -347,7 +347,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:44.931Z"
+		"actualizado": "2026-12-01T15:33:37.230Z"
 	},
 	"vtex-migration-agents": {
 		"version": null,
@@ -368,7 +368,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:46.203Z"
+		"actualizado": "2026-12-01T15:33:37.420Z"
 	},
 	"shopify-agents": {
 		"version": null,
@@ -389,7 +389,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:47.353Z"
+		"actualizado": "2026-12-01T15:33:37.611Z"
 	},
 	"adobe-commerce-agents": {
 		"version": null,
@@ -410,7 +410,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-12-01T15:32:48.564Z"
+		"actualizado": "2026-12-01T15:33:37.801Z"
 	},
 	"tiendanube-agents": {
 		"version": null,
