@@ -12,7 +12,7 @@ export const IDIOMAS = ["es", "pt", "en"] as const;
 export type Idioma = (typeof IDIOMAS)[number];
 
 export const LOCALES: Record<Idioma, { html: string; og: string; nombre: string }> = {
-	es: { html: "es-CL", og: "es_CL", nombre: "Español · Chile" },
+	es: { html: "es-CL", og: "es_CL", nombre: "Español" },
 	pt: { html: "pt-BR", og: "pt_BR", nombre: "Português · Brasil" },
 	en: { html: "en", og: "en_US", nombre: "English" }
 };

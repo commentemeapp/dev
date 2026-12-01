@@ -184,7 +184,7 @@ export const es = {
 			{ label: "Privacidad", href: `${WWW}/privacidad` },
 			{ label: "Cookies", href: `${WWW}/privacidad` }
 		],
-		idiomas: [{ code: "es", label: "Español · Chile" }],
+		idiomas: [{ code: "es", label: "Español" }],
 		idioma: "Idioma"
 	},
 	seo: {

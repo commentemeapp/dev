@@ -119,7 +119,7 @@
 			"Node 18 o mayor",
 			"Official MCP Registry"
 		],
-		"actualizado": "2026-11-30T22:55:42.934Z"
+		"actualizado": "2026-12-01T15:33:35.263Z"
 	},
 	"adobe-commerce-mcp": {
 		"version": "0.2.0",
@@ -234,7 +234,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:43.340Z"
+		"actualizado": "2026-12-01T15:33:35.812Z"
 	},
 	"tiendanube-mcp": {
 		"version": "0.1.0",
@@ -326,7 +326,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:43.713Z"
+		"actualizado": "2026-12-01T15:33:36.211Z"
 	},
 	"vtex-io-agents": {
 		"version": null,
@@ -347,7 +347,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:44.076Z"
+		"actualizado": "2026-12-01T15:33:37.230Z"
 	},
 	"vtex-migration-agents": {
 		"version": null,
@@ -368,7 +368,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:44.299Z"
+		"actualizado": "2026-12-01T15:33:37.420Z"
 	},
 	"shopify-agents": {
 		"version": null,
@@ -389,7 +389,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:44.521Z"
+		"actualizado": "2026-12-01T15:33:37.611Z"
 	},
 	"adobe-commerce-agents": {
 		"version": null,
@@ -410,7 +410,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:44.742Z"
+		"actualizado": "2026-12-01T15:33:37.801Z"
 	},
 	"tiendanube-agents": {
 		"version": null,
@@ -431,7 +431,7 @@
 		"etiquetas": [
 			"Node 18 o mayor"
 		],
-		"actualizado": "2026-11-30T22:55:44.967Z"
+		"actualizado": "2026-12-01T15:32:49.760Z"
 	},
 	"adobe-commerce-skills": {
 		"version": null,
@@ -450,7 +450,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:54:57.773Z"
+		"actualizado": "2026-12-01T15:32:50.967Z"
 	},
 	"tiendanube-skills": {
 		"version": null,
@@ -469,7 +469,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:54:58.940Z"
+		"actualizado": "2026-12-01T15:32:52.150Z"
 	},
 	"vtex-io-snippets": {
 		"version": "5.1.0",
@@ -505,7 +505,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:55:00.274Z"
+		"actualizado": "2026-12-01T15:32:53.412Z"
 	},
 	"shopify-snippets": {
 		"version": "0.2.1",
@@ -541,7 +541,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:55:01.494Z"
+		"actualizado": "2026-12-01T15:32:54.622Z"
 	},
 	"adobe-commerce-snippets": {
 		"version": "0.2.1",
@@ -577,7 +577,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:55:02.836Z"
+		"actualizado": "2026-12-01T15:32:55.974Z"
 	},
 	"tiendanube-snippets": {
 		"version": "0.1.0",
@@ -603,7 +603,7 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:55:04.015Z"
+		"actualizado": "2026-12-01T15:32:57.111Z"
 	},
 	"atacama-theme": {
 		"version": "2.0.0",
@@ -639,6 +639,6 @@
 		"herramientas": [],
 		"ejemplos": [],
 		"etiquetas": [],
-		"actualizado": "2026-11-30T22:55:05.184Z"
+		"actualizado": "2026-12-01T15:32:58.236Z"
 	}
 }
