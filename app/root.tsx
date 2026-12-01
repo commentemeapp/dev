@@ -7,7 +7,7 @@ import "@zeluizr/react/styles.css";
 import "@zeluizr/blocks/styles.css";
 import "./app.css";
 import { EscenaDeError, leerError } from "./components/escena-de-error";
-import { conIdioma, idiomaDe, IDIOMAS, LOCALES, sinIdioma, textos, useTextos } from "./i18n";
+import { conIdioma, existeEn, idiomaDe, IDIOMAS, LOCALES, sinIdioma, textos, useTextos } from "./i18n";
 import { env } from "./lib/env.server";
 
 export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }];
@@ -60,10 +60,13 @@ export function Layout({ children }: { children: ReactNode }) {
 	const idioma = idiomaDe(pathname);
 	const base = sinIdioma(pathname);
 	// As três versões da mesma página (es sem prefixo, /pt, /en), e x-default para o espanhol.
-	const alternativas = [
-		...IDIOMAS.map((i) => ({ hreflang: LOCALES[i].html, href: `${APP_URL}${conIdioma(base, i)}` })),
-		{ hreflang: "x-default", href: `${APP_URL}${base}` }
-	];
+	// Página só em es (SOLO_ES): sem alternativas.
+	const alternativas = existeEn(base, "pt")
+		? [
+				...IDIOMAS.map((i) => ({ hreflang: LOCALES[i].html, href: `${APP_URL}${conIdioma(base, i)}` })),
+				{ hreflang: "x-default", href: `${APP_URL}${base}` }
+			]
+		: [];
 	return (
 		<html lang={LOCALES[idioma].html}>
 			<head>

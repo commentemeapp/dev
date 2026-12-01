@@ -13,6 +13,8 @@ export default [
 		const paginas = layout("routes/marco.tsx", { id: id("marco") }, [
 			// 67.1: todas, ou filtradas por ?plataforma=; /mcp, /agentes, /skills e /snippets filtram pelo tipo.
 			index("routes/inicio.tsx", { id: id("inicio") }),
+			// 50.1 Docs de la API: só em espanhol por agora (sem /pt/api nem /en/api); antes de :tipo.
+			...(idioma === "es" ? [route("api", "routes/docs-api.tsx", { id: "docs-api" })] : []),
 			route(":tipo", "routes/inicio.tsx", { id: id("lista") }),
 			// 67.2: a página de uma ferramenta; o tema é /tema.
 			route("tema", "routes/herramienta.tsx", { id: id("tema") }),

@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate, useRouteError } from "react-router";
 import { AreaLogo, CieloEstrellado, LinkProvider, SiteFooter, SiteHeader, ToastProvider } from "@zeluizr/react";
 import { EnlaceRouter } from "~/components/estructura";
 import { EscenaDeError, leerError } from "~/components/escena-de-error";
-import { conIdioma, IDIOMAS, LOCALES, sinIdioma, useIdioma, useTextos, type Idioma } from "~/i18n";
+import { conIdioma, existeEn, IDIOMAS, LOCALES, sinIdioma, useIdioma, useTextos, type Idioma } from "~/i18n";
 
 /**
  * A moldura das telas da página 67: a Cabecera del sitio com o Logo de área «commente.me | dev» (35 no
@@ -17,7 +17,13 @@ function Marco({ children, sinPie = false }: { children: ReactNode; sinPie?: boo
 	const pathname = sinIdioma(comIdioma);
 	const atual = t.menu.items.find((i) => (i.href === "/" ? pathname === "/" : pathname.startsWith(i.href)))?.href;
 	// Trocar de idioma mantém a mesma página (regra da skill): /mcp em pt é /pt/mcp.
-	const trocarIdioma = (novo: string) => navegar(`${conIdioma(pathname, novo as Idioma)}${search}${hash}`);
+	// Página só em es (/api): o outro idioma abre o início dele.
+	const trocarIdioma = (novo: string) =>
+		navegar(
+			existeEn(pathname, novo as Idioma)
+				? `${conIdioma(pathname, novo as Idioma)}${search}${hash}`
+				: conIdioma("/", novo as Idioma)
+		);
 	return (
 		<LinkProvider component={EnlaceRouter}>
 			<ToastProvider>

@@ -52,6 +52,14 @@ export function conIdioma(caminho: string, idioma: Idioma): string {
 	return caminho === "/" ? `/${idioma}` : `/${idioma}${caminho}`;
 }
 
+/** Páginas que por agora só existem em espanhol (50.1 Docs de la API): sem hreflang e sem /pt nem /en. */
+export const SOLO_ES = ["/api"] as const;
+
+/** A página existe nesse idioma? `base` é o caminho sem o prefixo do idioma. */
+export function existeEn(base: string, idioma: Idioma): boolean {
+	return idioma === "es" || !(SOLO_ES as readonly string[]).includes(base);
+}
+
 export function textos(idioma: Idioma = "es"): Textos {
 	return DICCIONARIOS[idioma];
 }

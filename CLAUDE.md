@@ -11,10 +11,28 @@ Code, snippets para VS Code e o Atacama Theme). Repositório público `commentem
   repete o layout com `prefix`). Textos em `app/i18n/{es,pt,en}.ts` com o tipo `Textos` de `app/i18n/index.ts`; os hrefs
   dos dicionários não levam idioma: o `EnlaceRouter` põe o prefixo. Descrições do catálogo em `descripcionPt` e
   `descripcionEn`. O que vem dos README fica em espanhol.
+- **Docs de la API (`/api`, v1.5.0):** quadro **50.1 «Docs de la API»** da página 50 · Desenvolvedores (`520:242`).
+  **Conteúdo de exemplo até a fase dos apis:** textos e endpoints literais do Figma em `app/docs-api/ejemplo.ts`
+  (formato em `app/docs-api/tipos.ts`); nada lê o api. Só em espanhol por agora: está em `SOLO_ES`
+  (`app/i18n/index.ts`), sem hreflang, sem `/pt/api` nem `/en/api` (404), e o seletor de idioma do pé leva ao início
+  do outro idioma. Fora do menu da cabecera (o Figma 67 tem só três itens).
 - **Catálogo:** `app/data/catalogo.json`, à mão. O comando de instalação de cada ferramenta é conferido no README e
   no `package.json` do repositório dela, nunca copiado do Figma (o Figma tinha comandos supostos).
 - **Peças:** só `@zeluizr/react` e `@zeluizr/blocks` (o bloco Hero é o mesmo de todos os sites). `app/app.css` é só
   arrumação com tokens.
+
+## Diferenças com o Figma e com o kit
+
+- 67.1: o terminal do hero é o Atacama Noche Estrellada (v1.3.0, decisão do Ze), não o bloco claro do Figma; o
+  catálogo tem mais ferramentas que o Figma e os comandos vêm dos README; o seletor de idioma diz «Español» (v1.2.1).
+- 67.1 celular: o Hero do kit estica os botões, mas `.cm-hero__texto` alinha ao início e a caixa das ações encolhe;
+  `app/app.css` põe `.cm-hero__acciones { align-self: stretch }` para «Ver herramientas» ter a largura toda.
+- 67.2 celular: o Breadcrumb do kit vira «‹ Servidores MCP» no celular (o Figma mostra a trilha inteira).
+- 50.1: o exemplo de código é um `<pre>` do site em Noche (`--p-noche-900`), não o `CodeBlock` do kit (papel gris);
+  a tabela é a `Table` do kit com linhas de 49 e colunas de 96/240 como no Figma. O código usa `--fonte-mono` (a mono
+  do sistema no kit 2.x): sem as ligaduras do Figma (`=>`, `>=`). O item atual do índice em Cacto (`--p-cacto-700`),
+  porque é a API do integram.me. Sem tela de celular no Figma: no celular o índice vira uma lista corrida em cima e a
+  tabela rola de lado.
 
 ## Comandos
 

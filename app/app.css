@@ -376,3 +376,185 @@ body {
 	border-radius: var(--r-control);
 	box-shadow: var(--sombra-vitrina);
 }
+
+/* Hero no celular: o kit estica os botões (.cm-hero__acciones > .cm-button), mas o texto do Hero alinha os filhos
+   ao início e a caixa das ações encolhe. Como no Figma 67.1 celular: «Ver herramientas» com a largura toda. */
+@media (max-width: 767px) {
+	.cm-hero__acciones {
+		align-self: stretch;
+	}
+}
+
+/* 50.1 Docs de la API (Figma 520:242): índice de 280 com borda à direita e o conteúdo com 48 em cima e 56 dos
+   lados, até 1440. O item atual do índice em Cacto (é a API do integram.me), como no Figma. */
+.docs-api {
+	display: grid;
+	grid-template-columns: var(--app-menu-lateral) minmax(0, 1fr);
+	width: min(var(--contenido-max-sitio), 100%);
+	margin-inline: auto;
+}
+.docs-api__indice {
+	padding: var(--s-8) var(--s-6);
+	border-right: 1px solid var(--borde);
+}
+.docs-api__nombre {
+	margin: 0 0 var(--s-3);
+	font-size: 16px;
+	line-height: 22px;
+	font-weight: var(--peso-titulo);
+	color: var(--texto);
+}
+.docs-api__indice ul {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--s-2) + 2px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.docs-api__indice a,
+.docs-api__indice span {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--texto-suave);
+	text-decoration: none;
+}
+.docs-api__indice a:hover {
+	color: var(--texto);
+}
+.docs-api__indice a[aria-current] {
+	color: var(--p-cacto-700);
+	font-weight: var(--peso-forte);
+}
+.docs-api__contenido {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-6);
+	padding: var(--s-12) calc(var(--s-12) + var(--s-2)) var(--s-22);
+}
+.docs-api__encabezado {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-6);
+}
+.docs-api__titulo {
+	margin: 0;
+	font-size: 40px;
+	line-height: 50px;
+	font-weight: var(--peso-titulo);
+	letter-spacing: -0.02em;
+	color: var(--texto);
+}
+.docs-api__apoyo {
+	margin: 0;
+	font-size: 18px;
+	line-height: 25px;
+	color: var(--texto-suave);
+}
+.docs-api__bloques {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--s-6);
+}
+.docs-api__bloque {
+	padding: var(--s-6);
+}
+.docs-api__bloque .cm-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-2);
+}
+.docs-api__bloque-titulo {
+	margin: 0 0 var(--s-1);
+	font-size: 16px;
+	line-height: 22px;
+	font-weight: var(--peso-forte);
+	color: var(--texto);
+}
+.docs-api__bloque p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--texto-suave);
+}
+/* O exemplo em código: fundo Noche, como no Figma (não é o Bloque de código do kit, que é papel gris). */
+.docs-api__ejemplo {
+	margin: 0;
+	padding: var(--s-6);
+	overflow-x: auto;
+	border-radius: var(--r-panel);
+	background: var(--p-noche-900);
+	color: var(--p-noche-100);
+	font-family: var(--fonte-mono);
+	font-size: 14px;
+	line-height: 24px;
+	font-weight: var(--peso-texto);
+	font-variant-ligatures: contextual;
+}
+.docs-api__comentario {
+	color: var(--p-noche-500);
+}
+.docs-api__resaltado {
+	color: var(--p-azul-claro);
+}
+.docs-api__recursos .cm-table__th,
+.docs-api__recursos .cm-table__td {
+	height: 49px;
+	white-space: nowrap;
+}
+.docs-api__recursos .cm-table__th {
+	font-size: 13px;
+	line-height: 18px;
+}
+.docs-api__recursos .cm-table__th:first-child,
+.docs-api__recursos .cm-table__td:first-child {
+	width: var(--s-24);
+	padding-left: var(--s-5);
+}
+.docs-api__recursos .cm-table__th:nth-child(2),
+.docs-api__recursos .cm-table__td:nth-child(2) {
+	width: calc(var(--s-24) * 2 + var(--s-12));
+}
+.docs-api__metodo,
+.docs-api__ruta {
+	font-family: var(--fonte-mono);
+	font-size: 13px;
+	line-height: 18px;
+	font-weight: var(--peso-medio);
+}
+.docs-api__metodo {
+	color: var(--base);
+}
+.docs-api__recursos .cm-table__td:last-child {
+	white-space: normal;
+}
+@media (max-width: 1023px) {
+	.docs-api {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+	}
+	.docs-api__indice {
+		padding: var(--s-6) var(--grade-margen);
+		border-right: 0;
+		border-bottom: 1px solid var(--borde);
+	}
+	.docs-api__indice ul {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--s-2) var(--s-4);
+	}
+	.docs-api__contenido {
+		padding: var(--s-10) var(--grade-margen) calc(var(--s-12) + var(--s-2));
+	}
+	.docs-api__bloques {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	/* A tabela rola de lado dentro da caixa (cm-table__scroll), sem quebrar a descrição. */
+	.docs-api__recursos .cm-table__td:last-child {
+		white-space: nowrap;
+	}
+	.docs-api__titulo {
+		font-size: 32px;
+		line-height: 40px;
+	}
+}

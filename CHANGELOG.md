@@ -3,6 +3,18 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.0] - 2026-12-01
+
+### Agregado
+
+- `/api`: las docs de la API de integram.me (Figma 50.1 «Docs de la API»), con el índice, la autenticación, los
+  webhooks, un ejemplo para copiar en la mono del sistema y la tabla de recursos. Contenido de ejemplo: los endpoints
+  son los del diseño, no los del api. Solo en español, sin `/pt/api` ni `/en/api`; en el sitemap.
+
+### Corregido
+
+- En el celular, «Ver herramientas» del hero ocupa todo el ancho, como en el Figma 67.1.
+
 ## [1.4.0] - 2026-12-01
 
 ### Agregado

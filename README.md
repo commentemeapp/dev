@@ -51,12 +51,13 @@ La página nueva queda en `/mcp/vtex-io-mcp`, en el sitemap y en el catálogo de
 
 ## Que incluye
 
-| ruta                                                                        | que muestra                                                                                          |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `/`                                                                         | el catálogo completo; `?plataforma=vtex-io`, `shopify`, `adobe-commerce` o `tiendanube` lo filtra    |
-| `/mcp`, `/agentes`, `/skills`, `/snippets`                                  | el catálogo de un tipo (`/agentes` incluye las skills)                                               |
-| `/mcp/:slug`, `/agentes/:slug`, `/skills/:slug`, `/snippets/:slug`, `/tema` | la página de una herramienta: instalación por cliente, herramientas del servidor, ejemplos y cambios |
-| `/sitemap.xml`, `/robots.txt`, `/healthz`                                   | recursos para buscadores y el healthcheck de Railway                                                 |
+| ruta                                                                        | que muestra                                                                                            |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/`                                                                         | el catálogo completo; `?plataforma=vtex-io`, `shopify`, `adobe-commerce` o `tiendanube` lo filtra      |
+| `/mcp`, `/agentes`, `/skills`, `/snippets`                                  | el catálogo de un tipo (`/agentes` incluye las skills)                                                 |
+| `/mcp/:slug`, `/agentes/:slug`, `/skills/:slug`, `/snippets/:slug`, `/tema` | la página de una herramienta: instalación por cliente, herramientas del servidor, ejemplos y cambios   |
+| `/api`                                                                      | las docs de la API de integram.me (ejemplo: los endpoints todavía no son los del api; solo en español) |
+| `/sitemap.xml`, `/robots.txt`, `/healthz`                                   | recursos para buscadores y el healthcheck de Railway                                                   |
 
 ## Por que existe
 

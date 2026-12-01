@@ -35,7 +35,7 @@ test("a página da ferramenta e a 404", async ({ page }) => {
 for (const largura of [1920, 390]) {
 	test(`sem rolagem horizontal em ${largura}`, async ({ page }) => {
 		await page.setViewportSize({ width: largura, height: 900 });
-		for (const caminho of ["/", "/mcp/vtex-io-mcp", "/tema"]) {
+		for (const caminho of ["/", "/mcp/vtex-io-mcp", "/tema", "/api"]) {
 			await page.goto(caminho);
 			const sobra = await page.evaluate(
 				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -71,4 +71,13 @@ test("pt e en: a mesma página no idioma, com hreflang e o seletor no pé", asyn
 	const r = await page.goto("/en/nao-existe");
 	expect(r?.status()).toBe(404);
 	await expect(page.getByRole("heading", { level: 1, name: en.errores.paginas[404].titulo })).toBeVisible();
+});
+
+test("a 50.1 Docs de la API só em espanhol", async ({ page }) => {
+	await page.goto("/api");
+	await expect(page.getByRole("heading", { level: 1, name: "Conecta tu sistema con integram.me" })).toBeVisible();
+	await expect(page.getByRole("cell", { name: "/v1/stock/{sku}" })).toBeVisible();
+	await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+	const r = await page.goto("/pt/api");
+	expect(r?.status()).toBe(404);
 });
