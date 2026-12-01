@@ -117,7 +117,14 @@ export const pt: Textos = {
 		sinCambios: "Ainda não há versões publicadas.",
 		verCambios: "Ver todas as mudanças no GitHub",
 		tambienPara: (plataforma: string) => `Também para ${plataforma}`,
-		tambien: "Também no editor"
+		tambien: "Também no editor",
+		enVsCode: {
+			titulo: "Assim fica no VS Code",
+			snippets:
+				"O arquivo que o snippet gera, com o Atacama Noche Estrellada. Você digita o prefixo, aperta tab e o bloco aparece.",
+			tema: "O mesmo código com o Atacama Noche Estrellada e com o Atacama Cielo Abierto.",
+			alt: (nombre: string, leyenda: string) => `${nombre} no VS Code: ${leyenda}`
+		}
 	},
 	listas: {
 		mcp: {

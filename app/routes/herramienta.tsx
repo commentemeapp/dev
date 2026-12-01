@@ -17,6 +17,7 @@ import {
 } from "@zeluizr/react";
 import { Faixa } from "~/components/estructura";
 import { idiomaDe, textos, useTextos } from "~/i18n";
+import { capturasDe, TAMANO } from "~/lib/capturas";
 import { buscar, descripcionDe, marcaDe, relacionadas, rutaDe, rutaDeTipo } from "~/lib/catalogo";
 import { datosDe } from "~/lib/datos.server";
 import type { Instalacion } from "~/lib/enriquecer";
@@ -45,6 +46,7 @@ export function loader({ params, request }: Route.LoaderArgs) {
 		h: { ...h, descripcion: descripcionDe(h, idioma) },
 		d: { ...d, descripcionLarga, instalacion },
 		otras,
+		capturas: capturasDe(h.slug),
 		url: `${env().APP_URL}${new URL(request.url).pathname}`
 	});
 }
@@ -69,7 +71,7 @@ export function meta({ loaderData: d, location }: Route.MetaArgs) {
 
 export default function HerramientaPagina() {
 	const t = useTextos();
-	const { h, d, otras } = useLoaderData<typeof loader>();
+	const { h, d, otras, capturas } = useLoaderData<typeof loader>();
 	const toast = useToast();
 	const copiado = () => toast(t.toast.copiado);
 	const plataforma = h.plataformas[0] ? t.plataformas[h.plataformas[0]] : null;
@@ -155,6 +157,31 @@ export default function HerramientaPagina() {
 					{h.tipo === "mcp" ? <p className="app-cuerpo texto-suave">{t.herramienta.notaMcp}</p> : null}
 				</Card>
 			</div>
+
+			{capturas.length ? (
+				<section className="seccion">
+					<header className="encabezado">
+						<h2 className="sitio-h2">{t.herramienta.enVsCode.titulo}</h2>
+						<p className="sitio-cuerpo texto-suave">
+							{h.tipo === "tema" ? t.herramienta.enVsCode.tema : t.herramienta.enVsCode.snippets}
+						</p>
+					</header>
+					<div className={capturas.length > 1 ? "capturas capturas--2" : "capturas"}>
+						{capturas.map((c) => (
+							<figure key={c.src} className="captura">
+								<img
+									src={c.src}
+									alt={t.herramienta.enVsCode.alt(h.nombre, c.leyenda)}
+									{...TAMANO}
+									loading="lazy"
+									decoding="async"
+								/>
+								<figcaption className="app-cuerpo texto-suave mono">{c.leyenda}</figcaption>
+							</figure>
+						))}
+					</div>
+				</section>
+			) : null}
 
 			{d.herramientas.length ? (
 				<section className="seccion">
