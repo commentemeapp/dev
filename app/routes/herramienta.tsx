@@ -65,7 +65,9 @@ export function meta({ loaderData: d, location }: Route.MetaArgs) {
 		{ property: "og:description", content: descripcion },
 		{ property: "og:url", content: d.url },
 		{ property: "og:image", content: bannerDe(d.h.repo) },
-		{ name: "twitter:card", content: "summary_large_image" }
+		{ property: "og:image:alt", content: titulo },
+		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:image", content: bannerDe(d.h.repo) }
 	];
 }
 
