@@ -3,6 +3,14 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.3] - 2026-12-02
+
+### Alterado
+
+- O favicon, a imagem de compartilhar e as capturas do VS Code vêm do CDN da marca (`https://assets.integram.me`):
+  `marca/commente/v1/favicon.svg`, `marca/og/v1/dev.png` e `imagenes/dev/v1/<nome>.webp`, em vez dos arquivos de
+  `public/`.
+
 ## [1.5.2] - 2026-12-01
 
 ### Corrigido

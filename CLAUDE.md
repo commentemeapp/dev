@@ -49,7 +49,7 @@ Antes de pedir o OK para `main`: `npm run build` + `npm start` com `APP_URL=http
 
 Railway, projeto commente.me, serviço `dev.commente.me` (`7ad63166-bf33-4e20-b3be-ffeb04a071cf`), criado em 30/11/2026:
 Railpack, `node server.js`, healthcheck `/healthz`, porta 8080, domínio `dev.commente.me`. Variáveis: `APP_URL`,
-`APP_ENV=produccion`, `PORT`, `NPM_TOKEN` (referência a `${{"commente.me".NPM_TOKEN}}`) e `RAILPACK_INSTALL_CMD`. Fonte
+`APP_ENV=produccion`, `PORT`, `NPM_TOKEN` (referência a `${{assets.NPM_TOKEN}}`) e `RAILPACK_INSTALL_CMD`. Fonte
 ligada em 30/11/2026: `commentemeapp/dev`, branch `main`; **cada push em `main` publica** (v1.0.0 foi a primeira, deploy
 SUCCESS). O DNS de dev.commente.me (CNAME e TXT `_railway-verify.dev` pedidos pelo Railway) depende do Ze.
 
