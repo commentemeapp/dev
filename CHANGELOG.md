@@ -3,6 +3,13 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.6] - 2026-12-02
+
+### Alterado
+
+- `@zeluizr/blocks` 2.3.0: as páginas de erro usam as ilustrações redesenhadas no Figma (página 12), com movimento
+  visível e sutil. `@zeluizr/react` 2.2.0: os logos de plataforma (`PlatformMark`, `PartnerSeal`) vêm do CDN da marca.
+
 ## [1.5.5] - 2026-12-02
 
 ### Removido
