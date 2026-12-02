@@ -26,7 +26,9 @@ export function meta({ loaderData: d }: Route.MetaArgs) {
 		{ property: "og:description", content: d.docs.apoyo },
 		{ property: "og:url", content: d.url },
 		{ property: "og:image", content: `${d.base}/og.png` },
-		{ name: "twitter:card", content: "summary_large_image" }
+		{ property: "og:image:alt", content: titulo },
+		{ name: "twitter:card", content: "summary_large_image" },
+		{ name: "twitter:image", content: `${d.base}/og.png` }
 	];
 }
 
