@@ -10,7 +10,9 @@ import { EscenaDeError, leerError } from "./components/escena-de-error";
 import { conIdioma, existeEn, idiomaDe, IDIOMAS, LOCALES, sinIdioma, textos, useTextos } from "./i18n";
 import { env } from "./lib/env.server";
 
-export const links: Route.LinksFunction = () => [{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }];
+export const links: Route.LinksFunction = () => [
+	{ rel: "icon", href: "https://assets.integram.me/marca/commente/v1/favicon.svg", type: "image/svg+xml" }
+];
 
 // true si la solicitud declara venir de otro sitio. Sin Origin ni Sec-Fetch-Site (curl, un
 // webhook firmado) no hay nada que comparar y se deja pasar: esas rutas se autentican de otra

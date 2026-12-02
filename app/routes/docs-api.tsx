@@ -25,10 +25,10 @@ export function meta({ loaderData: d }: Route.MetaArgs) {
 		{ property: "og:title", content: titulo },
 		{ property: "og:description", content: d.docs.apoyo },
 		{ property: "og:url", content: d.url },
-		{ property: "og:image", content: `${d.base}/og.png` },
+		{ property: "og:image", content: "https://assets.integram.me/marca/og/v1/dev.png" },
 		{ property: "og:image:alt", content: titulo },
 		{ name: "twitter:card", content: "summary_large_image" },
-		{ name: "twitter:image", content: `${d.base}/og.png` }
+		{ name: "twitter:image", content: "https://assets.integram.me/marca/og/v1/dev.png" }
 	];
 }
 
