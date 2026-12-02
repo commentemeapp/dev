@@ -8,6 +8,16 @@ body {
 	color: var(--texto);
 }
 
+/* Página curta: o rodapé fica sempre no fim da tela (o <main> estica até ele). */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+}
+body > main {
+	flex: 1 0 auto;
+}
+
 /* Logo de área «commente.me | dev» do tamanho do logo dos outros sites: 35 no computador, 27 no celular. */
 @media (max-width: 767px) {
 	.cabecera-dev .cm-area-logo {
