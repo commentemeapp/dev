@@ -3,6 +3,13 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.2] - 2026-12-01
+
+### Corrigido
+
+- `@zeluizr/react` 2.1.1: o Logo de área «commente.me | dev» na proporção da Atacama Sans (a área em 21/28 da altura
+  do logo) e sem cara de link.
+
 ## [1.5.1] - 2026-12-01
 
 ### Corrigido
