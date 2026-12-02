@@ -3,6 +3,13 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.1] - 2026-12-01
+
+### Corrigido
+
+- Compartilhar: `og:image:alt` (o título da página, no idioma dela) e `twitter:image` no início, nas ferramentas e na
+  documentação da API. A Vista previa de enlaces do tools.integram.me apontava a falta.
+
 ## [1.5.0] - 2026-12-01
 
 ### Agregado
