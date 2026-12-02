@@ -51,7 +51,7 @@ export function meta({ loaderData: d, location }: Route.MetaArgs) {
 	const lista = d.tipo ? t.listas[d.tipo as Lista] : null;
 	const titulo = lista ? `${lista.titulo} · ${t.app.nombre}` : t.seo.inicio.titulo;
 	const descripcion = lista ? lista.apoyo : t.seo.inicio.descripcion;
-	const imagen = `${d.base}/og.png`;
+	const imagen = "https://assets.integram.me/marca/og/v1/dev.png";
 	return [
 		{ title: titulo },
 		{ name: "description", content: descripcion },
