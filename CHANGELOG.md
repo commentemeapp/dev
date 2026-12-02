@@ -3,6 +3,12 @@
 Todos los cambios de dev. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las
 versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [1.5.5] - 2026-12-02
+
+### Removido
+
+- `public/og.png`, `public/favicon.svg`, `public/capturas/adobe-commerce-snippets.webp`, `public/capturas/atacama-cielo-abierto.webp`, `public/capturas/atacama-noche-estrellada.webp`, `public/capturas/shopify-snippets.webp`, `public/capturas/tiendanube-snippets.webp`, `public/capturas/vtex-io-snippets.webp`: já vêm do CDN (`assets.integram.me`) desde a troca anterior, e nada mais os usava.
+
 ## [1.5.4] - 2026-12-02
 
 ### Corrigido
